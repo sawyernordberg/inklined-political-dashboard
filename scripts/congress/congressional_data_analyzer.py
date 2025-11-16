@@ -194,6 +194,8 @@ class IntegratedCongressionalAnalyzer:
         activity = {
             "bills_introduced": 0,
             "bills_passed": 0,
+            "bills_enacted": 0,
+            "bills_passed_total": 0,
             "bipartisan_bills": 0,
             "partisan_bills": 0,
             "unknown_partisanship_bills": 0,
@@ -219,7 +221,14 @@ class IntegratedCongressionalAnalyzer:
         else:
             logger.warning("⚠️ Using fallback legislative activity data")
         
-        logger.info(f"✅ Bills: {activity['bills_introduced']} introduced, {activity['bills_passed']} passed")
+        # Backward-compat: if upstream didn't set new fields, derive them sensibly
+        if activity.get("bills_enacted") == 0:
+            activity["bills_enacted"] = activity.get("bills_passed", 0)
+        if activity.get("bills_passed_total", 0) == 0:
+            activity["bills_passed_total"] = max(activity.get("bills_enacted", 0), activity.get("bills_passed", 0))
+        
+        logger.info(f"✅ Bills: {activity['bills_introduced']} introduced, {activity['bills_enacted']} enacted (signed into law)")
+        logger.info(f"✅ Bills Passed (both chambers or enacted): {activity['bills_passed_total']}")
         logger.info(f"✅ Bipartisan: {activity['bipartisan_bills']}, Partisan: {activity['partisan_bills']}")
         logger.info(f"✅ Session days: {activity['days_in_session']}")
         logger.info(f"✅ Calendar days active: {activity['calendar_days_active']}")
@@ -367,20 +376,26 @@ class IntegratedCongressionalAnalyzer:
             
             # Analyze the bills and get detailed info for passed bills
             bills_introduced = len(masterlist)
-            bills_passed = 0
+            bills_enacted = 0
+            bills_passed_total = 0
             bipartisan_bills = 0
             partisan_bills = 0
             unknown_partisanship_bills = 0
             
-            # Get detailed information for each passed bill to check partisanship
-            logger.info("📊 Analyzing passed bills for partisan/bipartisan classification...")
+            # Get detailed information for each enacted law to check partisanship
+            # Note: Status 4 in LegiScan = Enacted (signed into law), not just passed by Congress
+            logger.info("📊 Analyzing enacted laws for partisan/bipartisan classification...")
             
             passed_bill_details = []
             
             for bill_info in masterlist.values():
                 status = bill_info.get("status")
-                if status == 4:  # Status 4 = Passed
-                    bills_passed += 1
+                # Count total passed (both chambers or enacted). LegiScan uses:
+                # 3 ~ Enrolled (passed both chambers), 4 ~ Enacted
+                if status in (3, 4):
+                    bills_passed_total += 1
+                if status == 4:  # Enacted (signed into law)
+                    bills_enacted += 1
                     bill_id = bill_info.get("bill_id")
                     
                     if bill_id:
@@ -392,7 +407,7 @@ class IntegratedCongressionalAnalyzer:
                                 "id": bill_id
                             }
                             
-                            logger.info(f"📄 Fetching details for passed bill ID: {bill_id}")
+                            logger.info(f"📄 Fetching details for enacted law ID: {bill_id}")
                             bill_data = self.make_safe_request(f"{self.legiscan_base}/", bill_params, f"Bill Details {bill_id}")
                             
                             if bill_data and "bill" in bill_data:
@@ -437,14 +452,18 @@ class IntegratedCongressionalAnalyzer:
             
             logger.info(f"📊 LegiScan analysis complete:")
             logger.info(f"   📄 Bills introduced: {bills_introduced}")
-            logger.info(f"   ✅ Bills passed: {bills_passed}")
-            logger.info(f"   🤝 Bipartisan bills: {bipartisan_bills}")
-            logger.info(f"   🔴 Partisan bills: {partisan_bills}")
+            logger.info(f"   ✅ Laws enacted: {bills_enacted} (status 4 = enacted/signed into law)")
+            logger.info(f"   🏛️ Bills passed (both chambers or enacted): {bills_passed_total} (status 3 or 4)")
+            logger.info(f"   🤝 Bipartisan laws: {bipartisan_bills}")
+            logger.info(f"   🔴 Partisan laws: {partisan_bills}")
             logger.info(f"   ❓ Unknown partisanship: {unknown_partisanship_bills}")
             
             return {
                 "bills_introduced": bills_introduced,
-                "bills_passed": bills_passed,
+                # Backward compatibility: keep 'bills_passed' as enacted
+                "bills_passed": bills_enacted,
+                "bills_enacted": bills_enacted,
+                "bills_passed_total": bills_passed_total,
                 "bipartisan_bills": bipartisan_bills,
                 "partisan_bills": partisan_bills,
                 "unknown_partisanship_bills": unknown_partisanship_bills,
@@ -927,7 +946,7 @@ class IntegratedCongressionalAnalyzer:
                     'data_source': 'LegiScan' if bills_count > 0 else 'None'
                 }
                 
-                logger.info(f"   ✓ {congress_num}th Congress: {bills_count} bills passed in first {current_days} calendar days")
+                logger.info(f"   ✓ {congress_num}th Congress: {bills_count} laws enacted in first {current_days} calendar days")
                 
             except Exception as e:
                 logger.info(f"   ✗ Error analyzing {congress_num}th Congress: {e}")
@@ -1134,11 +1153,11 @@ class IntegratedCongressionalAnalyzer:
         print("\n📋 LEGISLATIVE ACTIVITY (REAL DATA)")
         print("─" * 50)
         print(f"📄 Bills Introduced:     {activity['bills_introduced']:>6} (Source: {activity.get('data_source', 'Unknown')})")
-        print(f"✅ Bills Passed:         {activity['bills_passed']:>6}")
+        print(f"✅ Laws Enacted:         {activity['bills_passed']:>6} (signed into law)")
         
         if activity['bills_introduced'] > 0:
-            passage_rate = (activity['bills_passed'] / activity['bills_introduced']) * 100
-            print(f"📊 Passage Rate:         {passage_rate:>5.1f}%")
+            enactment_rate = (activity['bills_passed'] / activity['bills_introduced']) * 100
+            print(f"📊 Enactment Rate:       {enactment_rate:>5.1f}%")
         
         bipartisan_bills = activity.get('bipartisan_bills', 0)
         partisan_bills = activity.get('partisan_bills', 0)
@@ -1162,10 +1181,10 @@ class IntegratedCongressionalAnalyzer:
         print(f"🏢 Committee Hearings:   {committee_hearings:>6}")
         print(f"💰 Spending Authorized:  ${spending:>5}")
         
-        # Show sample passed bills with their partisan/bipartisan classifications
+        # Show sample enacted laws with their partisan/bipartisan classifications
         passed_bills = activity.get('passed_bill_details', [])
         if passed_bills:
-            print(f"\n📋 SAMPLE PASSED BILLS WITH PARTISANSHIP ANALYSIS:")
+            print(f"\n📋 SAMPLE ENACTED LAWS WITH PARTISANSHIP ANALYSIS:")
             print("─" * 70)
             for i, bill in enumerate(passed_bills[:5], 1):  # Show first 5
                 print(f"{i}. {bill['bill_number']}: {bill['title']}")
@@ -1253,7 +1272,7 @@ class IntegratedCongressionalAnalyzer:
         
         bipartisan = activity.get('bipartisan_bills', 0)
         partisan = activity.get('partisan_bills', 0)
-        bills_text = f"Bills: {activity['bills_introduced']} intro, {activity['bills_passed']} passed ({bipartisan}B/{partisan}P)"
+        bills_text = f"Bills: {activity['bills_introduced']} intro, {activity['bills_passed']} enacted ({bipartisan}B/{partisan}P)"
         print(f"│ {bills_text}" + " " * (48 - len(bills_text) - 1) + "│")
         
         rank = historical.get('current_congress_rank', 'N/A')

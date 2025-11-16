@@ -66,3 +66,6 @@ src/app/admin/supporters/
 lib/database.ts
 lib/email.ts
 STRIPE_SETUP.md
+
+# Social media visualization HTML exports
+public/social_media_viz/

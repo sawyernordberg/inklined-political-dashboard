@@ -20,7 +20,7 @@ export interface BillDetail {
 
 export interface LegislativeActivity {
   bills_introduced: number;
-  bills_passed: number;
+  bills_passed: number; // Note: Actually represents laws enacted (signed into law), not just bills passed by Congress
   bipartisan_bills: number;
   partisan_bills: number;
   unknown_partisanship_bills: number;
@@ -30,7 +30,7 @@ export interface LegislativeActivity {
   calendar_days_active: number;
   last_updated: string;
   data_source: string;
-  passed_bill_details: BillDetail[];
+  passed_bill_details: BillDetail[]; // Note: These are actually enacted laws (status 4 in LegiScan)
 }
 
 export interface CongressionalComposition {
@@ -99,18 +99,26 @@ export default function CongressPageClient({ data }: CongressPageClientProps) {
   const senateMajority = senate.republican > (senate.democratic + senate.independent) ? 'Republican' : 'Democratic';
   const senateMargin = Math.abs(senate.republican - (senate.democratic + senate.independent));
 
-  // Calculate passage rate
-  const passageRate = data.legislative_activity.bills_introduced > 0 ? 
+  // Calculate enactment rate (laws enacted / bills introduced)
+  const enactmentRate = data.legislative_activity.bills_introduced > 0 ? 
     ((data.legislative_activity.bills_passed / data.legislative_activity.bills_introduced) * 100).toFixed(1) : '0.0';
 
-  // Calculate partisan breakdown of passed bills
-  const totalPassed = data.legislative_activity.bills_passed || 0;
-  const bipartisanPassed = data.legislative_activity.bipartisan_bills || 0;
-  const partisanPassed = data.legislative_activity.partisan_bills || 0;
+  // Calculate partisan breakdown of enacted laws
+  // Note: bills_passed in the data actually represents laws enacted (bills signed into law)
+  const totalEnacted = data.legislative_activity.bills_passed || 0;
+  const bipartisanEnacted = data.legislative_activity.bipartisan_bills || 0;
+  const partisanEnacted = data.legislative_activity.partisan_bills || 0;
   
-  // Calculate percentages for the split bar (of passed bills)
-  const bipartisanPercent = totalPassed > 0 ? ((bipartisanPassed / totalPassed) * 100) : 0;
-  const partisanPercent = totalPassed > 0 ? ((partisanPassed / totalPassed) * 100) : 0;
+  // Calculate percentages for the split bar (of enacted laws)
+  const bipartisanPercent = totalEnacted > 0 ? ((bipartisanEnacted / totalEnacted) * 100) : 0;
+  const partisanPercent = totalEnacted > 0 ? ((partisanEnacted / totalEnacted) * 100) : 0;
+  
+  // Derive session start date text from historical comparison (current congress entry)
+  const currentCongressKey = String(data.metadata.congress_session);
+  const sessionStartIso = (data.historical_productivity_comparison as any)?.[currentCongressKey]?.start_date as string | undefined;
+  const sessionStartText = sessionStartIso 
+    ? new Date(sessionStartIso).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })
+    : 'Session Start';
 
   return (
     <MobileMenuProvider>
@@ -432,6 +440,7 @@ export default function CongressPageClient({ data }: CongressPageClientProps) {
 
             .split-bar {
               display: flex;
+              flex: 1;
               background: #e5e7eb;
               height: 20px;
               border-radius: 10px;
@@ -704,14 +713,14 @@ export default function CongressPageClient({ data }: CongressPageClientProps) {
                     
                     <div className="activity-metric">
                       <div className="metric-number">{data.legislative_activity.bills_passed}</div>
-                      <div className="metric-label">Bills Passed</div>
-                      <div className="metric-detail">Passage Rate: {passageRate}%</div>
+                      <div className="metric-label">Laws Enacted</div>
+                      <div className="metric-detail">Enacted in the 119th Congress</div>
                     </div>
                     
                     <div className="activity-metric">
                       <div className="metric-number">{data.legislative_activity.calendar_days_active}</div>
-                      <div className="metric-label">Days Active</div>
-                      <div className="metric-detail">Since session start</div>
+                      <div className="metric-label">Days Since Session Start</div>
+                      <div className="metric-detail">Since {sessionStartText}</div>
                     </div>
                   </div>
 
@@ -720,13 +729,7 @@ export default function CongressPageClient({ data }: CongressPageClientProps) {
                       <div className="progress-title">Legislative Progress Tracking</div>
                     </div>
                     <div className="progress-bars">
-                      <div className="progress-item">
-                        <div className="progress-label">Bills Passed</div>
-                        <div className="progress-bar-container">
-                          <div className="progress-bar bills-passed" style={{ width: `${passageRate}%` }}></div>
-                        </div>
-                        <div className="progress-percentage">{passageRate}%</div>
-                      </div>
+                      {/* Removed the enacted vs introduced slider per request; keeping partisan breakdown only */}
                       
                       <div className="progress-item">
                         <div className="progress-label">Partisan Breakdown</div>
@@ -734,7 +737,7 @@ export default function CongressPageClient({ data }: CongressPageClientProps) {
                           <div className="progress-bar bipartisan-split" style={{ width: `${bipartisanPercent}%` }}></div>
                           <div className="progress-bar partisan-split" style={{ width: `${partisanPercent}%` }}></div>
                         </div>
-                        <div className="progress-percentage">{bipartisanPassed} bipartisan, {partisanPassed} partisan</div>
+                        <div className="progress-percentage">{bipartisanEnacted} bipartisan, {partisanEnacted} partisan</div>
                       </div>
                     </div>
                   </div>
@@ -750,7 +753,7 @@ export default function CongressPageClient({ data }: CongressPageClientProps) {
                   <div className="ranking-container">
                     <div className="ranking-header">
                       <div className="ranking-title">Congressional Productivity Leaderboard</div>
-                      <div className="ranking-subtitle">Based on bills passed in the first {data.historical_productivity_comparison.summary.comparison_timeframe_days} calendar days</div>
+                      <div className="ranking-subtitle">Based on laws enacted in the first {data.historical_productivity_comparison.summary.comparison_timeframe_days} calendar days</div>
                     </div>
                     
                     <div className="ranking-list">
@@ -774,7 +777,7 @@ export default function CongressPageClient({ data }: CongressPageClientProps) {
                                   {congress === '119' && <div className="ranking-current">(Current)</div>}
                                 </div>
                               </div>
-                              <div className="ranking-bills">{data.bills_passed_in_timeframe} bills</div>
+                              <div className="ranking-bills">{data.bills_passed_in_timeframe} laws</div>
                             </div>
                           );
                         })}

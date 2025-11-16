@@ -25,8 +25,95 @@ export async function fetchImmigrationData() {
     
     const cbpData = JSON.parse(fs.readFileSync(cbpDataPath, 'utf8'));
 
+    // Mirror the processing done in the /api/immigration-data route so
+    // server-side rendering gets the same derived fields (stateDetainment,
+    // currentTotalDetainees) used by the immigration page UI.
+    let stateDetainmentData: Array<{ state: string; detainees: number }> = [];
+    let currentTotalDetainees = 0;
+
+    try {
+      // Get the current total detainee population from Detention FY25 sheet
+      if (iceData.sheets?.['Detention FY25']?.data) {
+        const detentionData = iceData.sheets['Detention FY25'].data;
+        const totalRow = detentionData.find((row: Record<string, unknown>) =>
+          row.Processing_Disposition === 'Total' &&
+          row.Col_6 &&
+          typeof row.Col_6 === 'number' &&
+          row.Col_6 > 50000 &&
+          row.Col_6 < 100000
+        );
+
+        if (totalRow && totalRow.Col_6) {
+          currentTotalDetainees = parseFloat(String(totalRow.Col_6));
+        }
+      }
+
+      // Aggregate detainees by state from Facilities FY25 sheet
+      if (iceData.sheets?.['Facilities FY25']?.data) {
+        const facilitiesData = iceData.sheets['Facilities FY25'].data;
+        const stateTotals: { [key: string]: number } = {};
+
+        facilitiesData.forEach((facility: Record<string, unknown>) => {
+          try {
+            if (
+              facility.State &&
+              typeof facility.State === 'string' &&
+              facility.State.trim() &&
+              (facility.Level_A || facility.Level_B || facility.Level_C || facility.Level_D)
+            ) {
+              const state = facility.State.trim();
+              const levelA = parseFloat(String(facility.Level_A)) || 0;
+              const levelB = parseFloat(String(facility.Level_B)) || 0;
+              const levelC = parseFloat(String(facility.Level_C)) || 0;
+              const levelD = parseFloat(String(facility.Level_D)) || 0;
+
+              const totalDetainees = levelA + levelB + levelC + levelD;
+
+              if (totalDetainees > 0) {
+                if (!stateTotals[state]) {
+                  stateTotals[state] = 0;
+                }
+                stateTotals[state] += totalDetainees;
+              }
+            }
+          } catch {
+            // Ignore malformed facility rows and continue
+          }
+        });
+
+        stateDetainmentData = Object.entries(stateTotals)
+          .map(([state, detainees]) => ({ state, detainees }))
+          .sort((a, b) => b.detainees - a.detainees);
+      }
+    } catch {
+      // If anything goes wrong during derived field calculation, fall back
+      // to empty aggregates but still return the base ICE/CBP data.
+      stateDetainmentData = [];
+      currentTotalDetainees = 0;
+    }
+
+    const essentialIceData = {
+      metadata: iceData.metadata || {},
+      sheets: {
+        'Detention FY25': {
+          metadata: iceData.sheets?.['Detention FY25']?.metadata || {},
+          data: iceData.sheets?.['Detention FY25']?.data?.slice(0, 100) || []
+        },
+        'ATD FY25 YTD': {
+          metadata: iceData.sheets?.['ATD FY25 YTD']?.metadata || {},
+          data: iceData.sheets?.['ATD FY25 YTD']?.data?.slice(0, 50) || []
+        },
+        'Facilities FY25': {
+          metadata: iceData.sheets?.['Facilities FY25']?.metadata || {},
+          data: iceData.sheets?.['Facilities FY25']?.data?.slice(0, 50) || []
+        }
+      },
+      stateDetainment: stateDetainmentData,
+      currentTotalDetainees
+    };
+
     return {
-      ice: iceData,
+      ice: essentialIceData,
       cbp: cbpData
     };
   } catch (error) {

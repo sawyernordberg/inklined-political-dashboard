@@ -1,120 +1,134 @@
 {
   "metadata": {
     "source": "U.S. Customs and Border Protection",
-    "url": "https://www.cbp.gov/newsroom/stats/nationwide-encounters",
-    "scraped_at": "2025-11-15T15:33:45.245752",
+    "url": "https://www.cbp.gov/newsroom/stats/nationwide-encounters-fy2025",
+    "scraped_at": "2025-11-15T17:23:42.408953",
     "description": "Monthly border apprehensions data by category and location"
   },
   "categories": {
     "nationwide_total": {
       "original_name": "Nationwide Total Apprehensions",
       "monthly_data": {
-        "Oct-25": 9846,
-        "Nov-25": null,
-        "Dec-25": null,
-        "Jan-26": null,
-        "Feb-26": null,
-        "Mar-26": null,
-        "Apr-26": null,
-        "May-26": null,
-        "Jun-26": null,
-        "Jul-26": null,
-        "Aug-26": null,
-        "Sep-26": null
+        "Oct-24": 58115,
+        "Nov-24": 47534,
+        "Dec-24": 48137,
+        "Jan-25": 30127,
+        "Feb-25": 9241,
+        "Mar-25": 8193,
+        "Apr-25": 10007,
+        "May-25": 10359,
+        "Jun-25": 8014,
+        "Jul-25": 6168,
+        "Aug-25": 8085,
+        "Sep-25": 10203,
+        "Oct-25": 9846
       },
-      "total": 9846
-    },
-    "at_large": {
-      "original_name": "At Large",
-      "monthly_data": {
-        "Oct-25": 570,
-        "Nov-25": null,
-        "Dec-25": null,
-        "Jan-26": null,
-        "Feb-26": null,
-        "Mar-26": null,
-        "Apr-26": null,
-        "May-26": null,
-        "Jun-26": null,
-        "Jul-26": null,
-        "Aug-26": null,
-        "Sep-26": null
-      },
-      "total": 570
-    },
-    "at_entry": {
-      "original_name": "At Entry",
-      "monthly_data": {
-        "Oct-25": 75,
-        "Nov-25": null,
-        "Dec-25": null,
-        "Jan-26": null,
-        "Feb-26": null,
-        "Mar-26": null,
-        "Apr-26": null,
-        "May-26": null,
-        "Jun-26": null,
-        "Jul-26": null,
-        "Aug-26": null,
-        "Sep-26": null
-      },
-      "total": 75
+      "total": 264029
     },
     "southwest_total": {
       "original_name": "Southwest Border Total Apprehensions",
       "monthly_data": {
-        "Oct-25": 7989,
-        "Nov-25": null,
-        "Dec-25": null,
-        "Jan-26": null,
-        "Feb-26": null,
-        "Mar-26": null,
-        "Apr-26": null,
-        "May-26": null,
-        "Jun-26": null,
-        "Jul-26": null,
-        "Aug-26": null,
-        "Sep-26": null
+        "Oct-24": 56515,
+        "Nov-24": 46609,
+        "Dec-24": 47320,
+        "Jan-25": 29105,
+        "Feb-25": 8349,
+        "Mar-25": 7179,
+        "Apr-25": 8376,
+        "May-25": 8724,
+        "Jun-25": 6066,
+        "Jul-25": 4592,
+        "Aug-25": 6317,
+        "Sep-25": 8386,
+        "Oct-25": 7989
       },
-      "total": 7989
+      "total": 245527
     },
     "northern_total": {
       "original_name": "Northern Border Total Apprehensions",
       "monthly_data": {
-        "Oct-25": 645,
-        "Nov-25": null,
-        "Dec-25": null,
-        "Jan-26": null,
-        "Feb-26": null,
-        "Mar-26": null,
-        "Apr-26": null,
-        "May-26": null,
-        "Jun-26": null,
-        "Jul-26": null,
-        "Aug-26": null,
-        "Sep-26": null
+        "Oct-24": 1283,
+        "Nov-24": 704,
+        "Dec-24": 510,
+        "Jan-25": 617,
+        "Feb-25": 479,
+        "Mar-25": 504,
+        "Apr-25": 684,
+        "May-25": 607,
+        "Jun-25": 702,
+        "Jul-25": 554,
+        "Aug-25": 586,
+        "Sep-25": 593,
+        "Oct-25": 645
       },
-      "total": 645
+      "total": 8468
     }
   },
   "monthly_totals": {
+    "Oct-24": {
+      "nationwide_total": 58115,
+      "southwest_total": 56515,
+      "northern_total": 1283
+    },
+    "Nov-24": {
+      "nationwide_total": 47534,
+      "southwest_total": 46609,
+      "northern_total": 704
+    },
+    "Dec-24": {
+      "nationwide_total": 48137,
+      "southwest_total": 47320,
+      "northern_total": 510
+    },
+    "Jan-25": {
+      "nationwide_total": 30127,
+      "southwest_total": 29105,
+      "northern_total": 617
+    },
+    "Feb-25": {
+      "nationwide_total": 9241,
+      "southwest_total": 8349,
+      "northern_total": 479
+    },
+    "Mar-25": {
+      "nationwide_total": 8193,
+      "southwest_total": 7179,
+      "northern_total": 504
+    },
+    "Apr-25": {
+      "nationwide_total": 10007,
+      "southwest_total": 8376,
+      "northern_total": 684
+    },
+    "May-25": {
+      "nationwide_total": 10359,
+      "southwest_total": 8724,
+      "northern_total": 607
+    },
+    "Jun-25": {
+      "nationwide_total": 8014,
+      "southwest_total": 6066,
+      "northern_total": 702
+    },
+    "Jul-25": {
+      "nationwide_total": 6168,
+      "southwest_total": 4592,
+      "northern_total": 554
+    },
+    "Aug-25": {
+      "nationwide_total": 8085,
+      "southwest_total": 6317,
+      "northern_total": 586
+    },
+    "Sep-25": {
+      "nationwide_total": 10203,
+      "southwest_total": 8386,
+      "northern_total": 593
+    },
     "Oct-25": {
       "nationwide_total": 9846,
-      "at_large": 570,
-      "at_entry": 75,
       "southwest_total": 7989,
       "northern_total": 645
-    },
-    "Nov-25": {},
-    "Dec-25": {},
-    "Jan-26": {},
-    "Feb-26": {},
-    "Mar-26": {},
-    "Apr-26": {},
-    "May-26": {},
-    "Jun-26": {},
-    "Jul-26": {},
-    "Aug-26": {},
-    "Sep-26": {}
+    }
   }
 }

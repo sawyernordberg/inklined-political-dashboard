@@ -9,7 +9,7 @@ It extracts data for:
 - Northern Border Total Apprehensions
 - At Large vs At Entry breakdowns
 
-Data source: https://www.cbp.gov/newsroom/stats/nationwide-encounters
+Data source: https://www.cbp.gov/newsroom/stats/nationwide-encounters-fy2025
 """
 
 import requests
@@ -31,7 +31,10 @@ logger = logging.getLogger(__name__)
 
 class CBPApprehensionsScraper:
     def __init__(self):
-        self.base_url = "https://www.cbp.gov/newsroom/stats/nationwide-encounters"
+        # URLs for both old and new CBP pages
+        self.new_url = "https://www.cbp.gov/newsroom/stats/nationwide-encounters-fy2025"
+        self.old_url = "https://www.cbp.gov/newsroom/stats/nationwide-encounters"
+        self.base_url = self.new_url  # Default for backward compatibility
         self.session = requests.Session()
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
@@ -41,11 +44,13 @@ class CBPApprehensionsScraper:
         self.data_dir = Path('data')
         self.data_dir.mkdir(exist_ok=True)
         
-    def fetch_page(self):
+    def fetch_page(self, url=None):
         """Fetch the CBP nationwide encounters webpage"""
+        if url is None:
+            url = self.base_url
         try:
-            logger.info(f"Fetching data from {self.base_url}")
-            response = self.session.get(self.base_url, timeout=30)
+            logger.info(f"Fetching data from {url}")
+            response = self.session.get(url, timeout=30)
             response.raise_for_status()
             return response.text
         except requests.RequestException as e:
@@ -57,7 +62,7 @@ class CBPApprehensionsScraper:
         soup = BeautifulSoup(html_content, 'html.parser')
         
         # Look for the table containing apprehensions data
-        # The table should have headers like "Monthly Totals", "Oct-23", "Nov-23", etc.
+        # The table should have headers like "Monthly Totals", "Oct-24", "Nov-24", etc.
         tables = soup.find_all('table')
         
         apprehensions_data = {}
@@ -74,30 +79,57 @@ class CBPApprehensionsScraper:
                 # Extract table data
                 rows = table.find_all('tr')
                 
-                # Parse headers (months)
+                # Parse headers (months) - look for row with month patterns
                 header_row = None
-                for row in rows:
+                header_row_index = None
+                for idx, row in enumerate(rows):
                     cells = row.find_all(['th', 'td'])
                     cell_texts = [cell.get_text().strip() for cell in cells]
                     
-                    # Look for month patterns like "Oct-23", "Nov-23"
-                    if any(re.match(r'[A-Z][a-z]{2}-\d{2}', text) for text in cell_texts):
+                    # Look for month patterns like "Oct-24", "Nov-24", "June-25", "July-25"
+                    # Note: Some months are spelled out like "June" and "July"
+                    month_pattern = re.compile(r'([A-Z][a-z]{2,4})-\d{2}|([A-Z][a-z]{3,4})\s+\d{2}', re.IGNORECASE)
+                    if any(month_pattern.search(text) for text in cell_texts):
                         header_row = cell_texts
+                        header_row_index = idx
                         break
                 
                 if not header_row:
+                    logger.warning("Could not find header row with months")
                     continue
                 
                 # Find the months (skip first column which is usually the category)
                 months = []
+                month_abbr_map = {
+                    'Jan': 'Jan', 'February': 'Feb', 'Feb': 'Feb', 'March': 'Mar', 'Mar': 'Mar',
+                    'April': 'Apr', 'Apr': 'Apr', 'May': 'May', 'June': 'Jun', 'Jun': 'Jun',
+                    'July': 'Jul', 'Jul': 'Jul', 'August': 'Aug', 'Aug': 'Aug',
+                    'September': 'Sep', 'Sep': 'Sep', 'October': 'Oct', 'Oct': 'Oct',
+                    'November': 'Nov', 'Nov': 'Nov', 'December': 'Dec', 'Dec': 'Dec'
+                }
+                
                 for i, header in enumerate(header_row[1:], 1):
-                    if re.match(r'[A-Z][a-z]{2}-\d{2}', header.strip()):
-                        months.append(header.strip())
+                    header_clean = header.strip()
+                    # Handle formats like "Oct-24", "June-25", "July-25"
+                    month_match = re.match(r'([A-Z][a-z]{2,4})-(\d{2})', header_clean)
+                    if month_match:
+                        month_name = month_match.group(1)
+                        year = month_match.group(2)
+                        # Normalize month name to 3-letter abbreviation
+                        month_abbr = month_abbr_map.get(month_name, month_name[:3])
+                        months.append(f"{month_abbr}-{year}")
                 
                 logger.info(f"Found months: {months}")
                 
-                # Parse data rows
-                for row in rows:
+                # Parse data rows (skip header rows)
+                # Track current main category for subcategory association
+                current_main_category = None
+                
+                for idx, row in enumerate(rows):
+                    # Skip the header row itself
+                    if idx == header_row_index:
+                        continue
+                    
                     cells = row.find_all(['th', 'td'])
                     if len(cells) < 2:
                         continue
@@ -109,21 +141,37 @@ class CBPApprehensionsScraper:
                     if not category or category in ['Monthly Totals', ''] or 'Monthly Totals' in category:
                         continue
                     
+                    # Check if this is a main category (contains "Apprehensions" and not "At Large" or "At Entry")
+                    is_main_category = 'Apprehensions' in category and category not in ['At Large', 'At Entry']
+                    is_subcategory = category in ['At Large', 'At Entry']
+                    
                     # Extract data for each month
                     monthly_data = {}
                     for i, month in enumerate(months):
                         if i + 1 < len(cell_texts):
                             value_text = cell_texts[i + 1].replace(',', '').strip()
-                            try:
-                                value = int(value_text) if value_text.isdigit() else None
-                                monthly_data[month] = value
-                            except (ValueError, IndexError):
+                            # Handle empty cells or cells with dashes
+                            if not value_text or value_text == '-' or value_text == '':
                                 monthly_data[month] = None
+                            else:
+                                try:
+                                    value = int(value_text) if value_text.replace(',', '').isdigit() else None
+                                    monthly_data[month] = value
+                                except (ValueError, IndexError):
+                                    monthly_data[month] = None
                     
-                    # Store the data
+                    # Store the data if it has at least one non-null value
                     if monthly_data and any(v is not None for v in monthly_data.values()):
-                        apprehensions_data[category] = monthly_data
-                        logger.info(f"Parsed data for category: {category}")
+                        if is_main_category:
+                            # This is a main category - store it and update current_main_category
+                            apprehensions_data[category] = monthly_data
+                            current_main_category = category
+                            logger.info(f"Parsed data for main category: {category}")
+                        elif is_subcategory and current_main_category:
+                            # This is a subcategory (At Large or At Entry) - store with parent context
+                            full_category_name = f"{current_main_category} - {category}"
+                            apprehensions_data[full_category_name] = monthly_data
+                            logger.info(f"Parsed data for subcategory: {full_category_name}")
                 
                 break
         
@@ -143,25 +191,41 @@ class CBPApprehensionsScraper:
         }
         
         # Organize data by category
+        # First pass: identify main categories and subcategories
+        main_categories = {}
+        subcategories = {}
+        
         for category, monthly_data in raw_data.items():
-            # Clean up category names
-            clean_category = self.clean_category_name(category)
-            
-            structured_data['categories'][clean_category] = {
-                'original_name': category,
-                'monthly_data': monthly_data,
-                'total': sum(v for v in monthly_data.values() if v is not None)
-            }
+            if ' - At Large' in category or ' - At Entry' in category:
+                # This is a subcategory
+                subcategories[category] = monthly_data
+            elif 'Apprehensions' in category and category not in ['At Large', 'At Entry']:
+                # This is a main category
+                clean_category = self.clean_category_name(category)
+                main_categories[clean_category] = {
+                    'original_name': category,
+                    'monthly_data': monthly_data,
+                    'total': sum(v for v in monthly_data.values() if v is not None)
+                }
+        
+        # Store main categories
+        structured_data['categories'] = main_categories
+        
+        # Handle subcategories - we don't need to store them separately for now
+        # since we only need the totals (main categories) for the chart
         
         # Create monthly totals summary
-        if raw_data:
-            months = list(next(iter(raw_data.values())).keys())
+        if main_categories:
+            # Get months from first main category
+            first_category_data = next(iter(main_categories.values()))
+            months = list(first_category_data['monthly_data'].keys())
+            
             for month in months:
                 structured_data['monthly_totals'][month] = {}
-                for category, data in structured_data['categories'].items():
-                    value = data['monthly_data'].get(month)
+                for category_key, category_data in main_categories.items():
+                    value = category_data['monthly_data'].get(month)
                     if value is not None:
-                        structured_data['monthly_totals'][month][category] = value
+                        structured_data['monthly_totals'][month][category_key] = value
         
         return structured_data
     
@@ -170,18 +234,34 @@ class CBPApprehensionsScraper:
         # Remove extra spaces and normalize
         cleaned = re.sub(r'\s+', ' ', category.strip())
         
-        # Create simplified keys
+        # Check if this is a subcategory (has " - At Large" or " - At Entry")
+        is_subcategory = ' - At Large' in cleaned or ' - At Entry' in cleaned
+        
+        # Create simplified keys - prioritize main categories
         key_mappings = {
             'Nationwide Total Apprehensions': 'nationwide_total',
             'Southwest Border Total Apprehensions': 'southwest_total', 
-            'Northern Border Total Apprehensions': 'northern_total',
-            'At Large': 'at_large',
-            'At Entry': 'at_entry'
+            'Northern Border Total Apprehensions': 'northern_total'
         }
         
-        for full_name, key in key_mappings.items():
-            if full_name.lower() in cleaned.lower():
-                return key
+        # Check main categories first (but not if it's a subcategory)
+        if not is_subcategory:
+            for full_name, key in key_mappings.items():
+                if full_name.lower() in cleaned.lower():
+                    return key
+        
+        # Handle subcategories
+        if ' - At Large' in cleaned:
+            # Extract parent category
+            parent = cleaned.split(' - At Large')[0].strip()
+            for full_name, key in key_mappings.items():
+                if full_name.lower() in parent.lower():
+                    return 'at_large'  # We'll handle this separately in structure_data
+        elif ' - At Entry' in cleaned:
+            parent = cleaned.split(' - At Entry')[0].strip()
+            for full_name, key in key_mappings.items():
+                if full_name.lower() in parent.lower():
+                    return 'at_entry'  # We'll handle this separately in structure_data
         
         # Default: create snake_case from the category name
         snake_case = re.sub(r'[^\w\s]', '', cleaned.lower())
@@ -238,25 +318,115 @@ class CBPApprehensionsScraper:
         #     trends_df.to_csv(trends_csv, index=False)
         #     logger.info(f"Saved trends CSV to {trends_csv}")
     
+    def merge_data(self, new_data, old_data):
+        """Merge data from new URL (FY2025) with old URL (latest month), avoiding duplicates"""
+        logger.info("Merging data from both URLs...")
+        
+        # Find the last month in new_data and first month in old_data
+        new_data_months = {}
+        old_data_months = {}
+        
+        # Get all months from new data
+        for category, monthly_data in new_data.items():
+            if isinstance(monthly_data, dict):
+                for month, value in monthly_data.items():
+                    if month not in new_data_months:
+                        new_data_months[month] = []
+                    new_data_months[month].append((category, value))
+        
+        # Get all months from old data
+        for category, monthly_data in old_data.items():
+            if isinstance(monthly_data, dict):
+                for month, value in monthly_data.items():
+                    if month not in old_data_months:
+                        old_data_months[month] = []
+                    old_data_months[month].append((category, value))
+        
+        # Sort months chronologically
+        month_order = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+        
+        def sort_month(month_str):
+            month, year = month_str.split('-')
+            year_num = int('20' + year)
+            month_idx = month_order.index(month)
+            return (year_num, month_idx)
+        
+        new_sorted_months = sorted(new_data_months.keys(), key=sort_month) if new_data_months else []
+        old_sorted_months = sorted(old_data_months.keys(), key=sort_month) if old_data_months else []
+        
+        last_new_month = new_sorted_months[-1] if new_sorted_months else None
+        first_old_month = old_sorted_months[0] if old_sorted_months else None
+        
+        logger.info(f"New URL last month: {last_new_month}, Old URL first month: {first_old_month}")
+        
+        # Merge data
+        merged_data = {}
+        
+        # Start with new data
+        for category, monthly_data in new_data.items():
+            if category not in merged_data:
+                merged_data[category] = {}
+            
+            # Copy all months from new data
+            for month, value in monthly_data.items():
+                merged_data[category][month] = value
+        
+        # Add data from old URL, skipping duplicate months
+        for category, monthly_data in old_data.items():
+            if category not in merged_data:
+                merged_data[category] = {}
+            
+            for month, value in monthly_data.items():
+                # Only add if month doesn't exist in new data, or if it's different data
+                if month not in merged_data[category] or merged_data[category][month] is None:
+                    if value is not None:
+                        merged_data[category][month] = value
+                        logger.info(f"Added {month} data for {category} from old URL")
+                elif month == last_new_month == first_old_month:
+                    # Same month - prefer new data, but log if values differ
+                    if merged_data[category][month] != value and value is not None:
+                        logger.info(f"Duplicate month {month} for {category}: using new URL value ({merged_data[category][month]}), ignoring old URL value ({value})")
+        
+        return merged_data
+    
     def run_scraper(self):
         """Main method to run the complete scraping process"""
         try:
             logger.info("Starting CBP apprehensions data scraper")
             
-            # Fetch the webpage
-            html_content = self.fetch_page()
+            # Fetch data from new URL (FY2025 page)
+            logger.info("Fetching data from new URL (FY2025)...")
+            new_html_content = self.fetch_page(self.new_url)
+            new_raw_data = self.parse_apprehensions_table(new_html_content)
             
-            # Parse the apprehensions table
-            raw_data = self.parse_apprehensions_table(html_content)
-            
-            if not raw_data:
-                logger.warning("No apprehensions data found on the webpage")
+            if not new_raw_data:
+                logger.warning("No apprehensions data found on new webpage")
                 return False
             
-            logger.info(f"Successfully parsed data for {len(raw_data)} categories")
+            logger.info(f"Successfully parsed {len(new_raw_data)} categories from new URL")
             
-            # Structure the data
-            structured_data = self.structure_data(raw_data)
+            # Fetch data from old URL (latest month)
+            logger.info("Fetching data from old URL (latest month)...")
+            old_raw_data = {}
+            try:
+                old_html_content = self.fetch_page(self.old_url)
+                old_raw_data = self.parse_apprehensions_table(old_html_content)
+                
+                if old_raw_data:
+                    logger.info(f"Successfully parsed {len(old_raw_data)} categories from old URL")
+                else:
+                    logger.warning("No data found on old URL, continuing with new URL data only")
+            except Exception as e:
+                logger.warning(f"Could not fetch from old URL: {e}. Continuing with new URL data only.")
+            
+            # Merge data from both sources
+            if old_raw_data:
+                merged_raw_data = self.merge_data(new_raw_data, old_raw_data)
+            else:
+                merged_raw_data = new_raw_data
+            
+            # Structure the merged data
+            structured_data = self.structure_data(merged_raw_data)
             
             # Save the data
             output_file = self.save_data(structured_data)
@@ -270,6 +440,8 @@ class CBPApprehensionsScraper:
             
         except Exception as e:
             logger.error(f"Error during scraping: {e}")
+            import traceback
+            logger.error(traceback.format_exc())
             return False
 
 def main():

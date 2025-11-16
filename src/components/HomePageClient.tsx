@@ -186,6 +186,240 @@ export default function HomePageClient({
               </div>
             </section>
 
+            {/* Social Media Visualizations Section (links hidden on homepage, keep code for future use) */}
+            {false && (
+              <section style={{
+                marginBottom: '4rem',
+                padding: '2rem',
+                background: '#f8f9fa',
+                borderRadius: '8px',
+                border: '1px solid #e5e7eb'
+              }}>
+                <h2 style={{
+                  fontSize: '2rem',
+                  fontWeight: '600',
+                  color: '#1a1a1a',
+                  marginBottom: '1.5rem',
+                  fontFamily: 'Georgia, serif'
+                }}>
+                  Data Visualizations
+                </h2>
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#666',
+                  marginBottom: '2rem'
+                }}>
+                  High-quality charts and visualizations ready for social media sharing
+                </p>
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                  gap: '1.5rem'
+                }}>
+                  {/* Individual visualization links retained but not rendered */}
+                  <a href="/social_media_viz/1_presidential_stock_comparison.html" target="_blank" rel="noopener noreferrer" style={{
+                    background: 'white',
+                    padding: '1.5rem',
+                    borderRadius: '8px',
+                    border: '1px solid #e5e7eb',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    display: 'block',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                  >
+                    <div style={{ fontSize: '0.875rem', color: '#999', marginBottom: '0.5rem', fontWeight: '600' }}>1</div>
+                    <div style={{ fontSize: '1.125rem', fontWeight: '700', marginBottom: '0.5rem', color: '#1a1a1a' }}>Presidential S&P 500 Performance</div>
+                    <div style={{ fontSize: '0.875rem', color: '#666' }}>Stock market returns across presidents</div>
+                  </a>
+                  
+                  <a href="/social_media_viz/2_ice_detention_by_state.html" target="_blank" rel="noopener noreferrer" style={{
+                    background: 'white',
+                    padding: '1.5rem',
+                    borderRadius: '8px',
+                    border: '1px solid #e5e7eb',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    display: 'block',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                  >
+                    <div style={{ fontSize: '0.875rem', color: '#999', marginBottom: '0.5rem', fontWeight: '600' }}>2</div>
+                    <div style={{ fontSize: '1.125rem', fontWeight: '700', marginBottom: '0.5rem', color: '#1a1a1a' }}>ICE Detention by State</div>
+                    <div style={{ fontSize: '0.875rem', color: '#666' }}>Top 10 states by detainee count</div>
+                  </a>
+                  
+                  <a href="/social_media_viz/3_congressional_productivity.html" target="_blank" rel="noopener noreferrer" style={{
+                    background: 'white',
+                    padding: '1.5rem',
+                    borderRadius: '8px',
+                    border: '1px solid #e5e7eb',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    display: 'block',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                  >
+                    <div style={{ fontSize: '0.875rem', color: '#999', marginBottom: '0.5rem', fontWeight: '600' }}>3</div>
+                    <div style={{ fontSize: '1.125rem', fontWeight: '700', marginBottom: '0.5rem', color: '#1a1a1a' }}>Congressional Productivity</div>
+                    <div style={{ fontSize: '0.875rem', color: '#666' }}>Laws enacted comparison</div>
+                  </a>
+                  
+                  <a href="/social_media_viz/4_federal_employees_trend.html" target="_blank" rel="noopener noreferrer" style={{
+                    background: 'white',
+                    padding: '1.5rem',
+                    borderRadius: '8px',
+                    border: '1px solid #e5e7eb',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    display: 'block',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                  >
+                    <div style={{ fontSize: '0.875rem', color: '#999', marginBottom: '0.5rem', fontWeight: '600' }}>4</div>
+                    <div style={{ fontSize: '1.125rem', fontWeight: '700', marginBottom: '0.5rem', color: '#1a1a1a' }}>Federal Employment Trends</div>
+                    <div style={{ fontSize: '0.875rem', color: '#666' }}>Employment data 2017-present</div>
+                  </a>
+                  
+                  <a href="/social_media_viz/5_congressional_partisanship.html" target="_blank" rel="noopener noreferrer" style={{
+                    background: 'white',
+                    padding: '1.5rem',
+                    borderRadius: '8px',
+                    border: '1px solid #e5e7eb',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    display: 'block',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                  >
+                    <div style={{ fontSize: '0.875rem', color: '#999', marginBottom: '0.5rem', fontWeight: '600' }}>5</div>
+                    <div style={{ fontSize: '1.125rem', fontWeight: '700', marginBottom: '0.5rem', color: '#1a1a1a' }}>Congressional Partisanship</div>
+                    <div style={{ fontSize: '0.875rem', color: '#666' }}>Bipartisan vs partisan bills</div>
+                  </a>
+                  
+                  <a href="/social_media_viz/6_border_apprehensions.html" target="_blank" rel="noopener noreferrer" style={{
+                    background: 'white',
+                    padding: '1.5rem',
+                    borderRadius: '8px',
+                    border: '1px solid #e5e7eb',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    display: 'block',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                  >
+                    <div style={{ fontSize: '0.875rem', color: '#999', marginBottom: '0.5rem', fontWeight: '600' }}>6</div>
+                    <div style={{ fontSize: '1.125rem', fontWeight: '700', marginBottom: '0.5rem', color: '#1a1a1a' }}>Border Apprehensions</div>
+                    <div style={{ fontSize: '0.875rem', color: '#666' }}>Monthly southwest border data</div>
+                  </a>
+                  
+                  <a href="/social_media_viz/7_ice_detention_categories.html" target="_blank" rel="noopener noreferrer" style={{
+                    background: 'white',
+                    padding: '1.5rem',
+                    borderRadius: '8px',
+                    border: '1px solid #e5e7eb',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    display: 'block',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                  >
+                    <div style={{ fontSize: '0.875rem', color: '#999', marginBottom: '0.5rem', fontWeight: '600' }}>7</div>
+                    <div style={{ fontSize: '1.125rem', fontWeight: '700', marginBottom: '0.5rem', color: '#1a1a1a' }}>ICE Detention Categories</div>
+                    <div style={{ fontSize: '0.875rem', color: '#666' }}>Detainees by processing status</div>
+                  </a>
+                  
+                  <a href="/social_media_viz/8_trump_terms_comparison.html" target="_blank" rel="noopener noreferrer" style={{
+                    background: 'white',
+                    padding: '1.5rem',
+                    borderRadius: '8px',
+                    border: '1px solid #e5e7eb',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    display: 'block',
+                    transition: 'all 0.2s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                  >
+                    <div style={{ fontSize: '0.875rem', color: '#999', marginBottom: '0.5rem', fontWeight: '600' }}>8</div>
+                    <div style={{ fontSize: '1.125rem', fontWeight: '700', marginBottom: '0.5rem', color: '#1a1a1a' }}>Trump Terms Comparison</div>
+                    <div style={{ fontSize: '0.875rem', color: '#666' }}>First term vs second term stock performance</div>
+                  </a>
+                </div>
+              </section>
+            )}
+
             {/* Editorial Content Grid */}
             <section className="editorial-grid" style={{
               display: 'grid',
@@ -591,12 +825,12 @@ export default function HomePageClient({
                     alignItems: 'center',
                     marginBottom: '0.5rem'
                   }}>
-                    <span style={{ fontSize: '0.9rem', color: '#666' }}>Bills Passed</span>
+                    <span style={{ fontSize: '0.9rem', color: '#666' }}>Laws Enacted</span>
                     <span style={{ fontSize: '1.1rem', fontWeight: '600', color: '#0d9488' }}>
                       {(() => {
                         const legislativeActivity = congressData?.legislative_activity as Record<string, unknown> | undefined;
-                        const billsPassed = legislativeActivity?.bills_passed as number | undefined;
-                        return billsPassed ? billsPassed.toLocaleString() : '—';
+                        const lawsEnacted = legislativeActivity?.bills_passed as number | undefined; // Note: bills_passed = laws enacted
+                        return lawsEnacted ? lawsEnacted.toLocaleString() : '—';
                       })()}
                     </span>
                   </div>
@@ -610,10 +844,10 @@ export default function HomePageClient({
                       height: '100%',
                       width: (() => {
                         const legislativeActivity = congressData?.legislative_activity as Record<string, unknown> | undefined;
-                        const billsPassed = legislativeActivity?.bills_passed as number | undefined;
+                        const lawsEnacted = legislativeActivity?.bills_passed as number | undefined; // Note: bills_passed = laws enacted
                         const billsIntroduced = legislativeActivity?.bills_introduced as number | undefined;
-                        return billsPassed && billsIntroduced ? 
-                          `${Math.min((billsPassed / billsIntroduced) * 100, 100)}%` : 
+                        return lawsEnacted && billsIntroduced ? 
+                          `${Math.min((lawsEnacted / billsIntroduced) * 100, 100)}%` : 
                           '0%';
                       })(),
                       background: '#0d9488',
@@ -625,7 +859,7 @@ export default function HomePageClient({
                       const legislativeActivity = congressData?.legislative_activity as Record<string, unknown> | undefined;
                       const billsIntroduced = legislativeActivity?.bills_introduced as number | undefined;
                       return billsIntroduced ? billsIntroduced.toLocaleString() : '—';
-                    })()} introduced
+                    })()} bills introduced
                   </div>
                 </div>
               </div>
@@ -867,7 +1101,7 @@ export default function HomePageClient({
                       textTransform: 'uppercase',
                       letterSpacing: '0.05em'
                     }}>
-                      Bills Passed
+                      Laws Enacted
                     </div>
                   </div>
                   <div>
