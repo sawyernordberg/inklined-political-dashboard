@@ -45,21 +45,22 @@ export default function ContactPageClient() {
   return (
     <MobileMenuProvider>
       {({ isMobileMenuOpen, toggleMobileMenu }) => (
-        <Navigation currentPath="/contact" isMobileMenuOpen={isMobileMenuOpen} onMobileMenuToggle={toggleMobileMenu}>
-          <div style={{
-            minHeight: '100vh',
-            background: '#fafafa'
-          }}>
-            <Header 
-              breadcrumb={{
-                items: [
-                  { label: 'Home', href: '/' },
-                  { label: 'Contact Us' }
-                ]
-              }}
-              onMobileMenuToggle={toggleMobileMenu}
-              isMobileMenuOpen={isMobileMenuOpen}
-            />
+        <div>
+          <Header 
+            breadcrumb={{
+              items: [
+                { label: 'Home', href: '/' },
+                { label: 'Contact Us' }
+              ]
+            }}
+            onMobileMenuToggle={toggleMobileMenu}
+            isMobileMenuOpen={isMobileMenuOpen}
+          />
+          <Navigation currentPath="/contact" isMobileMenuOpen={isMobileMenuOpen} onMobileMenuToggle={toggleMobileMenu}>
+            <div style={{
+              minHeight: '100vh',
+              background: '#fafafa'
+            }}>
 
         {/* Main Content */}
         <main style={{
@@ -623,8 +624,9 @@ export default function ContactPageClient() {
             }
           }
         `}</style>
-          </div>
-        </Navigation>
+            </div>
+          </Navigation>
+        </div>
       )}
     </MobileMenuProvider>
   );

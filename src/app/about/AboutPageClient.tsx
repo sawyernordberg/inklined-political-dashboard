@@ -67,35 +67,6 @@ export default function AboutPageClient() {
             ]
           }} onMobileMenuToggle={toggleMobileMenu} isMobileMenuOpen={isMobileMenuOpen} />
 
-
-          {/* Breadcrumb */}
-          <div style={{
-            background: '#f8f9fa',
-            borderBottom: '1px solid #e5e5e5',
-            padding: '0.8rem 0'
-          }}>
-            <div style={{
-              maxWidth: '1400px',
-              margin: '0 auto',
-              padding: '0 1rem'
-            }}>
-              <div style={{
-                fontSize: '0.9rem',
-                color: '#666666'
-              }}>
-                <Link href="/" style={{
-                  color: '#0d9488',
-                  textDecoration: 'none',
-                  fontWeight: '500'
-                }}>
-                  Home
-                </Link>
-                <span style={{ margin: '0 0.5rem', color: '#999999' }}>&gt;</span>
-                <span style={{ color: '#333333', fontWeight: '500' }}>About</span>
-              </div>
-            </div>
-          </div>
-
           <Navigation currentPath="/about" isMobileMenuOpen={isMobileMenuOpen} onMobileMenuToggle={toggleMobileMenu}>
       {/* Main Content */}
       <main style={{
