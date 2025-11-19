@@ -10,11 +10,14 @@ import {
 } from '../lib/data-fetching';
 
 export const metadata: Metadata = {
-  title: 'The State of the Union - Political Dashboard',
-  description: 'Real-time analysis of America\'s political landscape, policy implementation, and government performance through comprehensive data and expert insights.',
+  title: 'The Inklined - Political Dashboard Hub',
+  description: 'The Inklined provides comprehensive US government data analysis, Trump administration tracking, immigration enforcement statistics, economic indicators, and campaign promises monitoring. Your source for federal government transparency and political accountability.',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'The State of the Union - Political Dashboard',
-    description: 'Real-time analysis of America\'s political landscape, policy implementation, and government performance through comprehensive data and expert insights.',
+    title: 'The Inklined - Political Dashboard Hub',
+    description: 'The Inklined provides comprehensive US government data analysis, Trump administration tracking, immigration enforcement statistics, economic indicators, and campaign promises monitoring.',
     url: 'https://theinklined.com',
     siteName: 'The Inklined',
     images: [
@@ -30,9 +33,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'The State of the Union - Political Dashboard',
-    description: 'Real-time analysis of America\'s political landscape, policy implementation, and government performance through comprehensive data and expert insights.',
+    title: 'The Inklined - Political Dashboard Hub',
+    description: 'The Inklined provides comprehensive US government data analysis, Trump administration tracking, immigration enforcement statistics, economic indicators, and campaign promises monitoring.',
     images: ['/og-image.png'],
+    creator: '@inklined',
   },
 };
 

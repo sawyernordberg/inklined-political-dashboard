@@ -175,15 +175,16 @@ export default function RootLayout({
               "alternateName": "The Inklined",
               "url": "https://theinklined.com",
               "description": "The Inklined provides comprehensive US government data analysis, Trump administration tracking, immigration enforcement statistics, economic indicators, and campaign promises monitoring. Your source for federal government transparency and political accountability.",
-              "creator": {
-                "@type": "Organization",
-                "name": "The Inklined",
-                "url": "https://theinklined.com"
-              },
               "publisher": {
                 "@type": "Organization",
                 "name": "The Inklined",
-                "url": "https://theinklined.com"
+                "url": "https://theinklined.com",
+                "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://theinklined.com/image.png",
+                  "width": 512,
+                  "height": 512
+                }
               },
               "license": "https://creativecommons.org/licenses/by/4.0/",
               "potentialAction": {
@@ -203,6 +204,93 @@ export default function RootLayout({
                 },
                 "license": "https://creativecommons.org/licenses/by/4.0/"
               }
+            })
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "The Inklined",
+              "alternateName": "Inklined",
+              "url": "https://theinklined.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://theinklined.com/image.png",
+                "width": 512,
+                "height": 512
+              },
+              "description": "The Inklined provides comprehensive US government data analysis, Trump administration tracking, immigration enforcement statistics, economic indicators, and campaign promises monitoring.",
+              "sameAs": [
+                "https://theinklined.com",
+                "https://theinklined.com/about",
+                "https://theinklined.com/contact"
+              ]
+            })
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SiteNavigationElement",
+              "name": "Main Navigation",
+              "url": "https://theinklined.com",
+              "hasPart": [
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "Home",
+                  "url": "https://theinklined.com"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "Trump Administration",
+                  "url": "https://theinklined.com/trump-admin"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "Congress",
+                  "url": "https://theinklined.com/congress"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "Foreign Affairs",
+                  "url": "https://theinklined.com/foreign-affairs"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "Departments",
+                  "url": "https://theinklined.com/departments"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "Courts",
+                  "url": "https://theinklined.com/courts"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "Research",
+                  "url": "https://theinklined.com/research"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "Transparency",
+                  "url": "https://theinklined.com/transparency"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "About",
+                  "url": "https://theinklined.com/about"
+                },
+                {
+                  "@type": "SiteNavigationElement",
+                  "name": "Contact",
+                  "url": "https://theinklined.com/contact"
+                }
+              ]
             })
           }}
         />
