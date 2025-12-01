@@ -1028,54 +1028,106 @@ export default function ImmigrationPageClient({ data }: ImmigrationPageClientPro
                   Monthly Apprehensions Trend
                 </h3>
                 <div style={{ height: '400px' }}>
-                  <Line
-                    data={{
-                      labels: ['Oct 23', 'Nov 23', 'Dec 23', 'Jan 24', 'Feb 24', 'Mar 24', 'Apr 24', 'May 24', 'Jun 24', 'Jul 24', 'Aug 24', 'Sep 24', 'Oct 24', 'Nov 24', 'Dec 24', 'Jan 25', 'Feb 25', 'Mar 25', 'Apr 25', 'May 25', 'Jun 25', 'Jul 25'],
-                      datasets: [
-                        {
-                          label: 'Nationwide Total',
-                          data: data?.cbp?.categories?.nationwide_total?.monthly_data ? 
-                            Object.values(data.cbp.categories.nationwide_total.monthly_data) : 
-                            [],
-                          borderColor: '#333',
-                          backgroundColor: 'rgba(51, 51, 51, 0.1)',
-                          fill: false,
-                          tension: 0.4,
-                          pointBackgroundColor: '#333',
-                          pointBorderColor: '#fff',
-                          pointBorderWidth: 2,
-                          pointRadius: 4
-                        },
-                        {
-                          label: 'Southwest Border',
-                          data: data?.cbp?.categories?.southwest_total?.monthly_data ? 
-                            Object.values(data.cbp.categories.southwest_total.monthly_data) : 
-                            [],
-                          borderColor: '#dc2626',
-                          backgroundColor: 'rgba(220, 38, 38, 0.1)',
-                          fill: false,
-                          tension: 0.4,
-                          pointBackgroundColor: '#dc2626',
-                          pointBorderColor: '#fff',
-                          pointBorderWidth: 2,
-                          pointRadius: 4
-                        },
-                        {
-                          label: 'Northern Border',
-                          data: data?.cbp?.categories?.northern_total?.monthly_data ? 
-                            Object.values(data.cbp.categories.northern_total.monthly_data) : 
-                            [],
-                          borderColor: '#0d9488',
-                          backgroundColor: 'rgba(13, 148, 136, 0.1)',
-                          fill: false,
-                          tension: 0.4,
-                          pointBackgroundColor: '#0d9488',
-                          pointBorderColor: '#fff',
-                          pointBorderWidth: 2,
-                          pointRadius: 4
+                  {(() => {
+                    // Helper function to format month label (e.g., "Oct-24" -> "Oct 24")
+                    const formatMonthLabel = (monthKey: string) => {
+                      const [month, year] = monthKey.split('-');
+                      return `${month} ${year}`;
+                    };
+
+                    // Helper function to sort months chronologically
+                    const sortMonths = (months: string[]) => {
+                      const monthOrder: { [key: string]: number } = {
+                        'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5, 'Jun': 6,
+                        'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12
+                      };
+                      
+                      return months.sort((a, b) => {
+                        const [monthA, yearA] = a.split('-');
+                        const [monthB, yearB] = b.split('-');
+                        const yearNumA = parseInt('20' + yearA);
+                        const yearNumB = parseInt('20' + yearB);
+                        
+                        if (yearNumA !== yearNumB) {
+                          return yearNumA - yearNumB;
                         }
-                      ]
-                    }}
+                        return (monthOrder[monthA] || 0) - (monthOrder[monthB] || 0);
+                      });
+                    };
+
+                    // Get monthly data from the first available category to determine months
+                    const cbpCategories = data?.cbp?.categories as Record<string, { monthly_data?: Record<string, number> }> | undefined;
+                    const monthlyData = cbpCategories?.nationwide_total?.monthly_data;
+                    
+                    let labels: string[] = [];
+                    let nationwideData: number[] = [];
+                    let southwestData: number[] = [];
+                    let northernData: number[] = [];
+
+                    if (monthlyData) {
+                      // Get all month keys and sort them chronologically
+                      const monthKeys = sortMonths(Object.keys(monthlyData));
+                      
+                      // Generate labels
+                      labels = monthKeys.map(formatMonthLabel);
+                      
+                      // Extract data values in the correct order
+                      nationwideData = monthKeys.map(key => monthlyData[key] || 0);
+                      
+                      const southwestMonthlyData = cbpCategories?.southwest_total?.monthly_data;
+                      if (southwestMonthlyData) {
+                        southwestData = monthKeys.map(key => southwestMonthlyData[key] || 0);
+                      }
+                      
+                      const northernMonthlyData = cbpCategories?.northern_total?.monthly_data;
+                      if (northernMonthlyData) {
+                        northernData = monthKeys.map(key => northernMonthlyData[key] || 0);
+                      }
+                    }
+
+                    return (
+                      <Line
+                        data={{
+                          labels: labels,
+                          datasets: [
+                            {
+                              label: 'Nationwide Total',
+                              data: nationwideData,
+                              borderColor: '#333',
+                              backgroundColor: 'rgba(51, 51, 51, 0.1)',
+                              fill: false,
+                              tension: 0.4,
+                              pointBackgroundColor: '#333',
+                              pointBorderColor: '#fff',
+                              pointBorderWidth: 2,
+                              pointRadius: 4
+                            },
+                            {
+                              label: 'Southwest Border',
+                              data: southwestData,
+                              borderColor: '#dc2626',
+                              backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                              fill: false,
+                              tension: 0.4,
+                              pointBackgroundColor: '#dc2626',
+                              pointBorderColor: '#fff',
+                              pointBorderWidth: 2,
+                              pointRadius: 4
+                            },
+                            {
+                              label: 'Northern Border',
+                              data: northernData,
+                              borderColor: '#0d9488',
+                              backgroundColor: 'rgba(13, 148, 136, 0.1)',
+                              fill: false,
+                              tension: 0.4,
+                              pointBackgroundColor: '#0d9488',
+                              pointBorderColor: '#fff',
+                              pointBorderWidth: 2,
+                              pointRadius: 4
+                            }
+                          ]
+                        }}
                     options={{
                       responsive: true,
                       maintainAspectRatio: false,
@@ -1112,6 +1164,8 @@ export default function ImmigrationPageClient({ data }: ImmigrationPageClientPro
                       }
                     }}
                   />
+                    );
+                  })()}
                 </div>
               </div>
             </div>
@@ -1443,7 +1497,7 @@ export default function ImmigrationPageClient({ data }: ImmigrationPageClientPro
           padding: '0 2rem',
           textAlign: 'center'
         }}>
-          <div style={{
+          <div className="footer-content-wrapper" style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -1460,7 +1514,7 @@ export default function ImmigrationPageClient({ data }: ImmigrationPageClientPro
             }}>
               In<span style={{ color: '#0d9488', fontWeight: '900' }}>k</span>lined<span style={{ color: '#0d9488', fontWeight: '900' }}>.</span>
             </Link>
-            <div style={{
+            <div className="footer-nav-wrapper" style={{
               display: 'flex',
               gap: '2rem',
               alignItems: 'center'
@@ -1588,6 +1642,18 @@ export default function ImmigrationPageClient({ data }: ImmigrationPageClientPro
         @media (max-width: 768px) {
           .stats-grid {
             grid-template-columns: 1fr !important;
+          }
+
+          .footer-content-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1.5rem !important;
+          }
+
+          .footer-nav-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1rem !important;
           }
         }
         

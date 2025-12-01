@@ -897,6 +897,18 @@ export default function SpendingCutsPageClient() {
           .cut-details {
             grid-template-columns: 1fr !important;
           }
+
+          .footer-content-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1.5rem !important;
+          }
+
+          .footer-nav-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1rem !important;
+          }
         }
       `}</style>
           </Navigation>

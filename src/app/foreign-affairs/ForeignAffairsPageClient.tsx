@@ -211,6 +211,18 @@ export default function ForeignAffairsPageClient({ data }: ForeignAffairsPageCli
           .country-card {
             padding: 20px;
           }
+
+          .footer-content-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1.5rem !important;
+          }
+
+          .footer-nav-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1rem !important;
+          }
         }
         
         /* Dropdown hover effects */
@@ -1524,7 +1536,7 @@ export default function ForeignAffairsPageClient({ data }: ForeignAffairsPageCli
           padding: '0 2rem',
           textAlign: 'center'
         }}>
-          <div style={{
+          <div className="footer-content-wrapper" style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -1541,7 +1553,7 @@ export default function ForeignAffairsPageClient({ data }: ForeignAffairsPageCli
             }}>
               In<span style={{ color: '#0d9488', fontWeight: '900' }}>k</span>lined<span style={{ color: '#0d9488', fontWeight: '900' }}>.</span>
             </Link>
-            <div style={{
+            <div className="footer-nav-wrapper" style={{
               display: 'flex',
               gap: '2rem',
               alignItems: 'center'

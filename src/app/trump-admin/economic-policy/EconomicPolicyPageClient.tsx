@@ -3609,7 +3609,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
           margin: '0 auto', 
           padding: '0 2rem' 
         }}>
-          <div style={{ 
+          <div className="footer-content-wrapper" style={{ 
             display: 'flex', 
             justifyContent: 'space-between', 
             alignItems: 'center', 
@@ -3627,7 +3627,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
             }}>
               In<span style={{ color: '#0d9488', fontWeight: '900' }}>k</span>lined<span style={{ color: '#0d9488', fontWeight: '900' }}>.</span>
             </Link>
-            <div style={{ 
+            <div className="footer-nav-wrapper" style={{ 
               display: 'flex', 
               gap: '2rem', 
               alignItems: 'center', 
@@ -3846,6 +3846,18 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
             margin: 0 -12px 20px -12px !important;
             height: 300px !important;
             border-radius: 0 !important;
+          }
+
+          .footer-content-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1.5rem !important;
+          }
+
+          .footer-nav-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1rem !important;
           }
         }
       `}</style>

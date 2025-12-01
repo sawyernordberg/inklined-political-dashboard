@@ -754,7 +754,7 @@ export default function TransparencyPageClient({ tariffData }: TransparencyPageC
           padding: '0 2rem',
           textAlign: 'center'
         }}>
-          <div style={{
+          <div className="footer-content-wrapper" style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -771,7 +771,7 @@ export default function TransparencyPageClient({ tariffData }: TransparencyPageC
             }}>
               In<span style={{ color: '#0d9488', fontWeight: '900' }}>k</span>lined<span style={{ color: '#0d9488', fontWeight: '900' }}>.</span>
             </Link>
-            <div style={{
+            <div className="footer-nav-wrapper" style={{
               display: 'flex',
               gap: '2rem',
               alignItems: 'center'
@@ -890,6 +890,18 @@ export default function TransparencyPageClient({ tariffData }: TransparencyPageC
           
           nav li {
             border-bottom: 1px solid #e5e5e5;
+          }
+
+          .footer-content-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1.5rem !important;
+          }
+
+          .footer-nav-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1rem !important;
           }
         }
       `}</style>

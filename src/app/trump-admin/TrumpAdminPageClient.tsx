@@ -1047,7 +1047,7 @@ export default function TrumpAdminPageClient({
           padding: '0 2rem',
           textAlign: 'center'
         }}>
-          <div style={{
+          <div className="footer-content-wrapper" style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -1064,7 +1064,7 @@ export default function TrumpAdminPageClient({
             }}>
               In<span style={{ color: '#0d9488', fontWeight: '900' }}>k</span>lined<span style={{ color: '#0d9488', fontWeight: '900' }}>.</span>
             </Link>
-            <div style={{
+            <div className="footer-nav-wrapper" style={{
               display: 'flex',
               gap: '2rem',
               alignItems: 'center'
@@ -1192,6 +1192,18 @@ export default function TrumpAdminPageClient({
         @media (max-width: 768px) {
           .stats-grid {
             grid-template-columns: 1fr !important;
+          }
+
+          .footer-content-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1.5rem !important;
+          }
+
+          .footer-nav-wrapper {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1rem !important;
           }
         }
         
