@@ -1,0 +1,201 @@
+{
+  "metadata": {
+    "source": "Federal Reserve Economic Data (FRED)",
+    "start_date": "2023-12-02",
+    "end_date": "2025-12-01",
+    "series_count": 5,
+    "fetched_at": "2025-12-01T10:40:31.304441"
+  },
+  "series": {
+    "CPIAUCSL": {
+      "series_id": "CPIAUCSL",
+      "series_name": "All Items",
+      "description": "Consumer Price Index for All Urban Consumers: All Items",
+      "current_inflation": 3.02,
+      "historical_data": {
+        "labels": [
+          "Oct 24",
+          "Nov 24",
+          "Dec 24",
+          "Jan 25",
+          "Feb 25",
+          "Mar 25",
+          "Apr 25",
+          "May 25",
+          "Jun 25",
+          "Jul 25",
+          "Aug 25",
+          "Sep 25"
+        ],
+        "values": [
+          2.21,
+          2.5,
+          2.87,
+          3.0,
+          2.81,
+          2.41,
+          2.33,
+          2.38,
+          2.67,
+          2.73,
+          2.94,
+          3.02
+        ]
+      },
+      "data_points": 22,
+      "yoy_data_points": 22
+    },
+    "CPILFESL": {
+      "series_id": "CPILFESL",
+      "series_name": "Core CPI (Less Food & Energy)",
+      "description": "Consumer Price Index for All Urban Consumers: All Items Less Food & Energy",
+      "current_inflation": 3.03,
+      "historical_data": {
+        "labels": [
+          "Oct 24",
+          "Nov 24",
+          "Dec 24",
+          "Jan 25",
+          "Feb 25",
+          "Mar 25",
+          "Apr 25",
+          "May 25",
+          "Jun 25",
+          "Jul 25",
+          "Aug 25",
+          "Sep 25"
+        ],
+        "values": [
+          2.7,
+          3.0,
+          3.21,
+          3.29,
+          3.14,
+          2.81,
+          2.78,
+          2.77,
+          2.91,
+          3.05,
+          3.11,
+          3.03
+        ]
+      },
+      "data_points": 22,
+      "yoy_data_points": 22
+    },
+    "CUSR0000SAF11": {
+      "series_id": "CUSR0000SAF11",
+      "series_name": "Food",
+      "description": "Consumer Price Index for All Urban Consumers: Food",
+      "current_inflation": 2.7,
+      "historical_data": {
+        "labels": [
+          "Oct 24",
+          "Nov 24",
+          "Dec 24",
+          "Jan 25",
+          "Feb 25",
+          "Mar 25",
+          "Apr 25",
+          "May 25",
+          "Jun 25",
+          "Jul 25",
+          "Aug 25",
+          "Sep 25"
+        ],
+        "values": [
+          1.08,
+          1.43,
+          1.72,
+          1.88,
+          1.84,
+          2.41,
+          1.98,
+          2.25,
+          2.41,
+          2.18,
+          2.69,
+          2.7
+        ]
+      },
+      "data_points": 22,
+      "yoy_data_points": 22
+    },
+    "CUSR0000SAS": {
+      "series_id": "CUSR0000SAS",
+      "series_name": "Services",
+      "description": "Consumer Price Index for All Urban Consumers: Services",
+      "current_inflation": 3.63,
+      "historical_data": {
+        "labels": [
+          "Oct 24",
+          "Nov 24",
+          "Dec 24",
+          "Jan 25",
+          "Feb 25",
+          "Mar 25",
+          "Apr 25",
+          "May 25",
+          "Jun 25",
+          "Jul 25",
+          "Aug 25",
+          "Sep 25"
+        ],
+        "values": [
+          3.81,
+          4.09,
+          4.39,
+          4.24,
+          4.07,
+          3.71,
+          3.72,
+          3.7,
+          3.8,
+          3.83,
+          3.81,
+          3.63
+        ]
+      },
+      "data_points": 22,
+      "yoy_data_points": 22
+    },
+    "CUSR0000SAC": {
+      "series_id": "CUSR0000SAC",
+      "series_name": "Commodities",
+      "description": "Consumer Price Index for All Urban Consumers: Commodities",
+      "current_inflation": 1.94,
+      "historical_data": {
+        "labels": [
+          "Oct 24",
+          "Nov 24",
+          "Dec 24",
+          "Jan 25",
+          "Feb 25",
+          "Mar 25",
+          "Apr 25",
+          "May 25",
+          "Jun 25",
+          "Jul 25",
+          "Aug 25",
+          "Sep 25"
+        ],
+        "values": [
+          -0.48,
+          -0.23,
+          0.24,
+          0.78,
+          0.55,
+          0.08,
+          -0.13,
+          0.03,
+          0.66,
+          0.77,
+          1.37,
+          1.94
+        ]
+      },
+      "data_points": 22,
+      "yoy_data_points": 22
+    }
+  }
+}

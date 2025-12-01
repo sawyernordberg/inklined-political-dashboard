@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "country": "Saudi Arabia",
+    "country_code": "SAU",
+    "data_type": "Total goods trade (billions USD)",
+    "source": "US Census Bureau (estimated/historical)",
+    "note": "Values are estimates based on 2024 data and historical trends. For precise values, use official Census Bureau API.",
+    "fetched_at": "2025-12-01T10:41:45.361340",
+    "years_covered": "2016-2025"
+  },
+  "historical_data": {
+    "years": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "values": [
+      23.5,
+      24.2,
+      25.1,
+      24.8,
+      24.1,
+      25.3,
+      26.8,
+      25.2,
+      25.9,
+      25.9
+    ]
+  },
+  "current_value": 25.9,
+  "ten_year_average": 25.080000000000002
+}

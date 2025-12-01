@@ -407,7 +407,7 @@ export default function DepartmentsPageClient({ federalEmployeesData }: Departme
 
     return () => {
       sections.forEach(section => observer.unobserve(section));
-      window.removeEventListener('scroll', updateScrollProgress);
+      observer.disconnect();
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [expandedDepartment]);

@@ -7,6 +7,7 @@ covering the same relative time period as current Trump presidency.
 
 import requests
 import json
+import os
 from datetime import datetime, timedelta
 import re
 import time
@@ -576,9 +577,16 @@ class PresidentialSP500Comparison:
         else:
             return obj
     
-    def export_to_json(self, filename: str = "../../../public/data/presidential_sp500_comparison.json"):
+    def export_to_json(self, filename: str = None):
         """Export all collected data to JSON file"""
         try:
+            # Determine the correct path
+            if filename is None:
+                script_dir = os.path.dirname(os.path.abspath(__file__))
+                project_root = os.path.join(script_dir, '..', '..', '..')
+                public_data_dir = os.path.join(project_root, 'public', 'data')
+                os.makedirs(public_data_dir, exist_ok=True)
+                filename = os.path.join(public_data_dir, 'presidential_sp500_comparison.json')
             # Convert all presidential data to remove datetime objects
             cleaned_presidential_data = {}
             
@@ -621,7 +629,6 @@ class PresidentialSP500Comparison:
             
             # Calculate file size safely
             try:
-                import os
                 file_size = os.path.getsize(filename)
                 print(f"💽 File size: {file_size:,} bytes")
             except:

@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "series_id": "CPIAUCSL",
+    "series_name": "Consumer Price Index for All Urban Consumers",
+    "source": "Federal Reserve Economic Data (FRED)",
+    "start_date": "2023-12-02",
+    "end_date": "2025-12-01",
+    "data_points": 22,
+    "yoy_data_points": 22,
+    "fetched_at": "2025-12-01T10:40:29.220568"
+  },
+  "current_inflation": 3.02,
+  "historical_data": {
+    "labels": [
+      "Oct 24",
+      "Nov 24",
+      "Dec 24",
+      "Jan 25",
+      "Feb 25",
+      "Mar 25",
+      "Apr 25",
+      "May 25",
+      "Jun 25",
+      "Jul 25",
+      "Aug 25",
+      "Sep 25"
+    ],
+    "values": [
+      2.21,
+      2.5,
+      2.87,
+      3.0,
+      2.81,
+      2.41,
+      2.33,
+      2.38,
+      2.67,
+      2.73,
+      2.94,
+      3.02
+    ]
+  }
+}

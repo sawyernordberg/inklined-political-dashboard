@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2025-11-16T10:43:18.073152",
+    "generated_at": "2025-12-01T10:41:28.530537",
     "congress_session": 119,
     "data_sources": [
       "LegiScan API (current & historical bills, partisan/bipartisan analysis)",
@@ -25,21 +25,21 @@
       "independent": 2,
       "total": 100
     },
-    "last_updated": "2025-11-16T10:42:39.140923"
+    "last_updated": "2025-12-01T10:40:39.258996"
   },
   "legislative_activity": {
-    "bills_introduced": 10876,
-    "bills_passed": 37,
-    "bills_enacted": 37,
-    "bills_passed_total": 38,
-    "bipartisan_bills": 11,
+    "bills_introduced": 11331,
+    "bills_passed": 38,
+    "bills_enacted": 38,
+    "bills_passed_total": 48,
+    "bipartisan_bills": 12,
     "partisan_bills": 26,
     "unknown_partisanship_bills": 0,
-    "days_in_session": 133,
+    "days_in_session": 139,
     "committee_hearings": "Not available",
     "spending_authorized": "Not available",
-    "calendar_days_active": 317,
-    "last_updated": "2025-11-16T10:42:40.346811",
+    "calendar_days_active": 332,
+    "last_updated": "2025-12-01T10:40:40.367848",
     "data_source": "LegiScan API",
     "passed_bill_details": [
       {
@@ -148,6 +148,15 @@
         "partisanship": "bipartisan",
         "parties": "D, R",
         "sponsor_count": 90,
+        "classification": "Bipartisan (D, R)"
+      },
+      {
+        "bill_id": 2039506,
+        "bill_number": "HB4405",
+        "title": "Epstein Files Transparency Act",
+        "partisanship": "bipartisan",
+        "parties": "D, R",
+        "sponsor_count": 25,
         "classification": "Bipartisan (D, R)"
       },
       {
@@ -399,84 +408,84 @@
     "119": {
       "congress_number": 119,
       "years": "2025-2026",
-      "target_calendar_days": 317,
+      "target_calendar_days": 332,
       "start_date": "2025-01-03T00:00:00",
-      "bills_passed_in_timeframe": 37,
+      "bills_passed_in_timeframe": 38,
       "is_current": true,
       "data_source": "Real LegiScan data with partisan analysis",
-      "bipartisan_bills": 11,
+      "bipartisan_bills": 12,
       "partisan_bills": 26,
       "unknown_partisanship_bills": 0
     },
     "118": {
       "congress_number": 118,
       "years": "2023-2024",
-      "target_calendar_days": 317,
+      "target_calendar_days": 332,
       "start_date": "2023-01-03T00:00:00",
-      "bills_passed_in_timeframe": 21,
+      "bills_passed_in_timeframe": 22,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "117": {
       "congress_number": 117,
       "years": "2021-2022",
-      "target_calendar_days": 317,
+      "target_calendar_days": 332,
       "start_date": "2021-01-03T00:00:00",
-      "bills_passed_in_timeframe": 58,
+      "bills_passed_in_timeframe": 69,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "116": {
       "congress_number": 116,
       "years": "2019-2020",
-      "target_calendar_days": 317,
+      "target_calendar_days": 332,
       "start_date": "2019-01-03T00:00:00",
-      "bills_passed_in_timeframe": 68,
+      "bills_passed_in_timeframe": 77,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "115": {
       "congress_number": 115,
       "years": "2017-2018",
-      "target_calendar_days": 317,
+      "target_calendar_days": 332,
       "start_date": "2017-01-03T00:00:00",
-      "bills_passed_in_timeframe": 82,
+      "bills_passed_in_timeframe": 89,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "114": {
       "congress_number": 114,
       "years": "2015-2016",
-      "target_calendar_days": 317,
+      "target_calendar_days": 332,
       "start_date": "2015-01-06T00:00:00",
-      "bills_passed_in_timeframe": 86,
+      "bills_passed_in_timeframe": 94,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "113": {
       "congress_number": 113,
       "years": "2013-2014",
-      "target_calendar_days": 317,
+      "target_calendar_days": 332,
       "start_date": "2013-01-03T00:00:00",
-      "bills_passed_in_timeframe": 49,
+      "bills_passed_in_timeframe": 55,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "112": {
       "congress_number": 112,
       "years": "2011-2012",
-      "target_calendar_days": 317,
+      "target_calendar_days": 332,
       "start_date": "2011-01-05T00:00:00",
-      "bills_passed_in_timeframe": 55,
+      "bills_passed_in_timeframe": 62,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "111": {
       "congress_number": 111,
       "years": "2009-2010",
-      "target_calendar_days": 317,
+      "target_calendar_days": 332,
       "start_date": "2009-01-06T00:00:00",
-      "bills_passed_in_timeframe": 93,
+      "bills_passed_in_timeframe": 107,
       "is_current": false,
       "data_source": "LegiScan"
     },
@@ -485,13 +494,13 @@
       "current_congress_rank": 8,
       "best_performer": [
         111,
-        93
+        107
       ],
       "worst_performer": [
         118,
-        21
+        22
       ],
-      "comparison_timeframe_days": 317,
+      "comparison_timeframe_days": 332,
       "note": "All data uses real LegiScan API queries"
     }
   },
@@ -503,7 +512,7 @@
     "total_members": 535,
     "data_quality": "High - Real API data + real historical analysis",
     "historical_rank": "8 of 9",
-    "calendar_days_active": 317,
+    "calendar_days_active": 332,
     "bills_passed_vs_historical": "Analysis included"
   }
 }

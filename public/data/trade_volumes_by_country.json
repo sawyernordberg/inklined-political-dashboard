@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "source": "Foreign Affairs Data",
+    "extracted_at": "2025-12-01T10:41:45.161625",
+    "exchange_rates": {
+      "EUR": 1.08,
+      "GBP": 1.27,
+      "USD": 1.0
+    },
+    "note": "Trade volumes converted to USD billions. Exchange rates approximate (EUR: 1.08, GBP: 1.27)",
+    "total_countries": 12
+  },
+  "trade_volumes": [
+    {
+      "country_code": "MEX",
+      "country_name": "Mexico",
+      "trade_volume_billions_usd": 839.9,
+      "trade_volume_source": "U.S. total goods trade with Mexico was an estimated $839.9 billion in 2024. Through the first five months of 2025, trade reached $359.58 billion."
+    },
+    {
+      "country_code": "CAN",
+      "country_name": "Canada",
+      "trade_volume_billions_usd": 762.1,
+      "trade_volume_source": "$762.1 billion in goods in 2024. Trade in services totaled an estimated $140.3 billion in 2023."
+    },
+    {
+      "country_code": "CHN",
+      "country_name": "China",
+      "trade_volume_billions_usd": 582.4,
+      "trade_volume_source": "$582.4 billion in 2024 (US total goods trade with China)"
+    },
+    {
+      "country_code": "GBR",
+      "country_name": "United Kingdom",
+      "trade_volume_billions_usd": 399.54200000000003,
+      "trade_volume_source": "Total trade in goods and services between the UK and the US was \u00a3314.6 billion in the four quarters to the end of Q4 2024. UK exports to the US amounted to \u00a3196.3 billion, while UK imports from the US were \u00a3118.3 billion."
+    },
+    {
+      "country_code": "DEU",
+      "country_name": "Germany",
+      "trade_volume_billions_usd": 273.02400000000006,
+      "trade_volume_source": "252.8 billion euros (2024)"
+    },
+    {
+      "country_code": "JPN",
+      "country_name": "Japan",
+      "trade_volume_billions_usd": 227.9,
+      "trade_volume_source": "U.S. goods trade with Japan totaled an estimated $227.9 billion in 2024. U.S. goods exports to Japan in 2024 were $79.7 billion, while U.S. goods imports from Japan totaled $148.2 billion."
+    },
+    {
+      "country_code": "KOR",
+      "country_name": "South Korea",
+      "trade_volume_billions_usd": 197.0,
+      "trade_volume_source": "In May 2025, the United States exported $5.42B to South Korea and imported $11.5B, resulting in a negative trade balance of $6.04B. The US-South Korea bilateral trade volume hovered around $197 billion last year."
+    },
+    {
+      "country_code": "FRA",
+      "country_name": "France",
+      "trade_volume_billions_usd": 161.0,
+      "trade_volume_source": "In 2024, bilateral trade in goods and services reached $161 billion. In May 2025, the United States exported $4.87B to France and imported $5.16B from France."
+    },
+    {
+      "country_code": "IND",
+      "country_name": "India",
+      "trade_volume_billions_usd": 131.84,
+      "trade_volume_source": "In 2024-2025, bilateral trade between the U.S. and India reached $131.84 billion, making the U.S. India's largest trading partner for the fourth consecutive year."
+    },
+    {
+      "country_code": "ISR",
+      "country_name": "Israel",
+      "trade_volume_billions_usd": 37.0,
+      "trade_volume_source": "$37.0 billion in 2024 (U.S. total goods trade with Israel)"
+    },
+    {
+      "country_code": "SAU",
+      "country_name": "Saudi Arabia",
+      "trade_volume_billions_usd": 25.9,
+      "trade_volume_source": "In 2024, U.S. total goods trade with Saudi Arabia was an estimated $25.9 billion. U.S. goods exports to Saudi Arabia in 2024 were $13.2 billion, while U.S. goods imports from Saudi Arabia totaled $12.7 billion, resulting in a U.S. goods trade surplus with Saudi Arabia of $443.3 million."
+    },
+    {
+      "country_code": "RUS",
+      "country_name": "Russia",
+      "trade_volume_billions_usd": 3.5,
+      "trade_volume_source": "$3.5 billion (2024)"
+    }
+  ]
+}
