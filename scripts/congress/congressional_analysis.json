@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2025-11-15T16:58:01.400923",
+    "generated_at": "2025-12-07T15:33:13.580794",
     "congress_session": 119,
     "data_sources": [
       "LegiScan API (current & historical bills, partisan/bipartisan analysis)",
@@ -25,19 +25,21 @@
       "independent": 2,
       "total": 100
     },
-    "last_updated": "2025-11-15T16:57:22.993983"
+    "last_updated": "2025-12-07T15:31:46.513217"
   },
   "legislative_activity": {
-    "bills_introduced": 10876,
-    "bills_passed": 37,
-    "bipartisan_bills": 11,
+    "bills_introduced": 11635,
+    "bills_passed": 46,
+    "bills_enacted": 46,
+    "bills_passed_total": 56,
+    "bipartisan_bills": 20,
     "partisan_bills": 26,
     "unknown_partisanship_bills": 0,
-    "days_in_session": 132,
+    "days_in_session": 141,
     "committee_hearings": "Not available",
     "spending_authorized": "Not available",
-    "calendar_days_active": 316,
-    "last_updated": "2025-11-15T16:57:24.145299",
+    "calendar_days_active": 338,
+    "last_updated": "2025-12-07T15:31:48.082511",
     "data_source": "LegiScan API",
     "passed_bill_details": [
       {
@@ -95,12 +97,39 @@
         "classification": "Bipartisan (D, R)"
       },
       {
+        "bill_id": 1939562,
+        "bill_number": "HB695",
+        "title": "Medal of Honor Act",
+        "partisanship": "bipartisan",
+        "parties": "D, R",
+        "sponsor_count": 5,
+        "classification": "Bipartisan (D, R)"
+      },
+      {
+        "bill_id": 1958628,
+        "bill_number": "HB998",
+        "title": "Internal Revenue Service Math and Taxpayer Help Act",
+        "partisanship": "bipartisan",
+        "parties": "D, R",
+        "sponsor_count": 2,
+        "classification": "Bipartisan (D, R)"
+      },
+      {
         "bill_id": 1970513,
         "bill_number": "HB1316",
         "title": "Maintaining American Superiority by Improving Export Control Transparency Act",
         "partisanship": "bipartisan",
         "parties": "D, R",
         "sponsor_count": 3,
+        "classification": "Bipartisan (D, R)"
+      },
+      {
+        "bill_id": 1980646,
+        "bill_number": "HB1512",
+        "title": "Taiwan Assurance Implementation Act",
+        "partisanship": "bipartisan",
+        "parties": "D, R",
+        "sponsor_count": 4,
         "classification": "Bipartisan (D, R)"
       },
       {
@@ -140,12 +169,39 @@
         "classification": "Partisan (D)"
       },
       {
+        "bill_id": 2014853,
+        "bill_number": "HB2316",
+        "title": "Wetlands Conservation and Access Improvement Act of 2025",
+        "partisanship": "bipartisan",
+        "parties": "D, R",
+        "sponsor_count": 4,
+        "classification": "Bipartisan (D, R)"
+      },
+      {
+        "bill_id": 2017703,
+        "bill_number": "HB2483",
+        "title": "SUPPORT for Patients and Communities Reauthorization Act of 2025",
+        "partisanship": "bipartisan",
+        "parties": "D, R",
+        "sponsor_count": 2,
+        "classification": "Bipartisan (D, R)"
+      },
+      {
         "bill_id": 2023116,
         "bill_number": "HB2808",
         "title": "Homebuyers Privacy Protection Act",
         "partisanship": "bipartisan",
         "parties": "D, R",
         "sponsor_count": 90,
+        "classification": "Bipartisan (D, R)"
+      },
+      {
+        "bill_id": 2039506,
+        "bill_number": "HB4405",
+        "title": "Epstein Files Transparency Act",
+        "partisanship": "bipartisan",
+        "parties": "D, R",
+        "sponsor_count": 25,
         "classification": "Bipartisan (D, R)"
       },
       {
@@ -257,6 +313,15 @@
         "classification": "Partisan (R)"
       },
       {
+        "bill_id": 2051591,
+        "bill_number": "HJR133",
+        "title": "Requesting the Secretary of the Interior to authorize unique and one-time arrang",
+        "partisanship": "bipartisan",
+        "parties": "D, R",
+        "sponsor_count": 4,
+        "classification": "Bipartisan (D, R)"
+      },
+      {
         "bill_id": 1903351,
         "bill_number": "SB5",
         "title": "Laken Riley Act",
@@ -287,6 +352,15 @@
         "bill_id": 1939794,
         "bill_number": "SB201",
         "title": "ACES Act of 2025",
+        "partisanship": "bipartisan",
+        "parties": "D, R",
+        "sponsor_count": 4,
+        "classification": "Bipartisan (D, R)"
+      },
+      {
+        "bill_id": 1943508,
+        "bill_number": "SB260",
+        "title": "Bottles and Breastfeeding Equipment Screening Enhancement Act",
         "partisanship": "bipartisan",
         "parties": "D, R",
         "sponsor_count": 4,
@@ -327,6 +401,15 @@
         "parties": "R",
         "sponsor_count": 2,
         "classification": "Partisan (R)"
+      },
+      {
+        "bill_id": 2040426,
+        "bill_number": "SB2392",
+        "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2025",
+        "partisanship": "bipartisan",
+        "parties": "D, I, R",
+        "sponsor_count": 23,
+        "classification": "Bipartisan (D, I, R)"
       },
       {
         "bill_id": 1956177,
@@ -397,84 +480,84 @@
     "119": {
       "congress_number": 119,
       "years": "2025-2026",
-      "target_calendar_days": 316,
+      "target_calendar_days": 338,
       "start_date": "2025-01-03T00:00:00",
-      "bills_passed_in_timeframe": 37,
+      "bills_passed_in_timeframe": 46,
       "is_current": true,
       "data_source": "Real LegiScan data with partisan analysis",
-      "bipartisan_bills": 11,
+      "bipartisan_bills": 20,
       "partisan_bills": 26,
       "unknown_partisanship_bills": 0
     },
     "118": {
       "congress_number": 118,
       "years": "2023-2024",
-      "target_calendar_days": 316,
+      "target_calendar_days": 338,
       "start_date": "2023-01-03T00:00:00",
-      "bills_passed_in_timeframe": 21,
+      "bills_passed_in_timeframe": 22,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "117": {
       "congress_number": 117,
       "years": "2021-2022",
-      "target_calendar_days": 316,
+      "target_calendar_days": 338,
       "start_date": "2021-01-03T00:00:00",
-      "bills_passed_in_timeframe": 58,
+      "bills_passed_in_timeframe": 70,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "116": {
       "congress_number": 116,
       "years": "2019-2020",
-      "target_calendar_days": 316,
+      "target_calendar_days": 338,
       "start_date": "2019-01-03T00:00:00",
-      "bills_passed_in_timeframe": 68,
+      "bills_passed_in_timeframe": 78,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "115": {
       "congress_number": 115,
       "years": "2017-2018",
-      "target_calendar_days": 316,
+      "target_calendar_days": 338,
       "start_date": "2017-01-03T00:00:00",
-      "bills_passed_in_timeframe": 82,
+      "bills_passed_in_timeframe": 89,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "114": {
       "congress_number": 114,
       "years": "2015-2016",
-      "target_calendar_days": 316,
+      "target_calendar_days": 338,
       "start_date": "2015-01-06T00:00:00",
-      "bills_passed_in_timeframe": 86,
+      "bills_passed_in_timeframe": 95,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "113": {
       "congress_number": 113,
       "years": "2013-2014",
-      "target_calendar_days": 316,
+      "target_calendar_days": 338,
       "start_date": "2013-01-03T00:00:00",
-      "bills_passed_in_timeframe": 49,
+      "bills_passed_in_timeframe": 56,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "112": {
       "congress_number": 112,
       "years": "2011-2012",
-      "target_calendar_days": 316,
+      "target_calendar_days": 338,
       "start_date": "2011-01-05T00:00:00",
-      "bills_passed_in_timeframe": 54,
+      "bills_passed_in_timeframe": 63,
       "is_current": false,
       "data_source": "LegiScan"
     },
     "111": {
       "congress_number": 111,
       "years": "2009-2010",
-      "target_calendar_days": 316,
+      "target_calendar_days": 338,
       "start_date": "2009-01-06T00:00:00",
-      "bills_passed_in_timeframe": 93,
+      "bills_passed_in_timeframe": 107,
       "is_current": false,
       "data_source": "LegiScan"
     },
@@ -483,13 +566,13 @@
       "current_congress_rank": 8,
       "best_performer": [
         111,
-        93
+        107
       ],
       "worst_performer": [
         118,
-        21
+        22
       ],
-      "comparison_timeframe_days": 316,
+      "comparison_timeframe_days": 338,
       "note": "All data uses real LegiScan API queries"
     }
   },
@@ -501,7 +584,7 @@
     "total_members": 535,
     "data_quality": "High - Real API data + real historical analysis",
     "historical_rank": "8 of 9",
-    "calendar_days_active": 316,
+    "calendar_days_active": 338,
     "bills_passed_vs_historical": "Analysis included"
   }
 }

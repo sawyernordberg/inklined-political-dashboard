@@ -3,17 +3,13 @@
     "series_id": "GASREGW",
     "series_name": "Regular Gasoline Prices (Weekly)",
     "source": "Federal Reserve Economic Data (FRED)",
-    "start_date": "2024-12-01",
-    "end_date": "2025-12-01",
+    "start_date": "2024-12-07",
+    "end_date": "2025-12-07",
     "data_points": 52,
-    "fetched_at": "2025-12-01T10:40:28.296758"
+    "fetched_at": "2025-12-07T15:31:21.446778"
   },
   "observations": {
     "observations": [
-      {
-        "date": "2024-12-02",
-        "value": 3.034
-      },
       {
         "date": "2024-12-09",
         "value": 3.008
@@ -217,6 +213,10 @@
       {
         "date": "2025-11-24",
         "value": 3.061
+      },
+      {
+        "date": "2025-12-01",
+        "value": 2.985
       }
     ]
   }

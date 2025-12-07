@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "collection_date": "2025-12-01T10:43:49.999649",
+    "collection_date": "2025-12-07T15:33:51.691355",
     "reference_president": "Donald Trump (2nd Term)",
     "reference_inauguration": "2025-01-20T00:00:00",
-    "comparison_period_days": 315,
-    "comparison_end_date": "2025-12-01T10:43:27.463061",
-    "description": "S&P 500 performance for each president during their first 315 days in office",
+    "comparison_period_days": 321,
+    "comparison_end_date": "2025-12-07T15:33:28.580871",
+    "description": "S&P 500 performance for each president during their first 321 days in office",
     "data_source": "Yahoo Finance",
     "presidents_included": 9,
     "note": "Data for presidents before 1990 may be estimated due to limited historical availability"
@@ -15,23 +15,23 @@
       "president": "Jimmy Carter",
       "period": {
         "start_date": "1977-01-20",
-        "end_date": "1977-12-01",
-        "duration_days": 315,
-        "trading_days": 218
+        "end_date": "1977-12-07",
+        "duration_days": 321,
+        "trading_days": 222
       },
       "performance": {
         "start_price": 102.97,
-        "end_price": 94.83,
-        "total_return_pct": -7.91,
-        "annualized_return_pct": -9.11,
-        "volatility_pct": 8.84,
+        "end_price": 92.83,
+        "total_return_pct": -9.85,
+        "annualized_return_pct": -11.13,
+        "volatility_pct": 8.88,
         "max_drawdown_pct": 12.2,
         "best_day_pct": 1.86,
         "worst_day_pct": -1.63,
-        "avg_daily_return_pct": -0.04,
-        "trading_days": 218,
-        "days_elapsed": 315,
-        "years_elapsed": 0.86
+        "avg_daily_return_pct": -0.048,
+        "trading_days": 222,
+        "days_elapsed": 321,
+        "years_elapsed": 0.88
       },
       "daily_data": [
         {
@@ -1995,6 +1995,42 @@
           "close": 94.83,
           "volume": 22670000,
           "change_pct": 0.3
+        },
+        {
+          "date": "1977-12-01",
+          "open": 94.83,
+          "high": 95.45,
+          "low": 94.23,
+          "close": 94.69,
+          "volume": 24220000,
+          "change_pct": -0.15
+        },
+        {
+          "date": "1977-12-02",
+          "open": 94.69,
+          "high": 95.25,
+          "low": 94.08,
+          "close": 94.67,
+          "volume": 21160000,
+          "change_pct": -0.02
+        },
+        {
+          "date": "1977-12-05",
+          "open": 94.67,
+          "high": 95.01,
+          "low": 93.91,
+          "close": 94.27,
+          "volume": 19160000,
+          "change_pct": -0.42
+        },
+        {
+          "date": "1977-12-06",
+          "open": 94.09,
+          "high": 94.09,
+          "low": 92.44,
+          "close": 92.83,
+          "volume": 23770000,
+          "change_pct": -1.34
         }
       ],
       "metadata": {
@@ -2002,30 +2038,30 @@
         "party": "Democrat",
         "term": "1977-1981",
         "number": 39,
-        "comparison_period_days": 315
+        "comparison_period_days": 321
       }
     },
     "Ronald Reagan": {
       "president": "Ronald Reagan",
       "period": {
         "start_date": "1981-01-20",
-        "end_date": "1981-12-01",
-        "duration_days": 315,
-        "trading_days": 219
+        "end_date": "1981-12-07",
+        "duration_days": 321,
+        "trading_days": 223
       },
       "performance": {
         "start_price": 131.65,
-        "end_price": 126.35,
-        "total_return_pct": -4.03,
+        "end_price": 126.26,
+        "total_return_pct": -4.09,
         "annualized_return_pct": -4.65,
-        "volatility_pct": 13.35,
+        "volatility_pct": 13.32,
         "max_drawdown_pct": 17.75,
         "best_day_pct": 2.49,
         "worst_day_pct": -2.4,
         "avg_daily_return_pct": -0.02,
-        "trading_days": 219,
-        "days_elapsed": 315,
-        "years_elapsed": 0.86
+        "trading_days": 223,
+        "days_elapsed": 321,
+        "years_elapsed": 0.88
       },
       "daily_data": [
         {
@@ -3998,6 +4034,42 @@
           "close": 126.35,
           "volume": 47580000,
           "change_pct": 1.01
+        },
+        {
+          "date": "1981-12-01",
+          "open": 126.35,
+          "high": 127.3,
+          "low": 124.84,
+          "close": 126.1,
+          "volume": 53980000,
+          "change_pct": -0.2
+        },
+        {
+          "date": "1981-12-02",
+          "open": 126.1,
+          "high": 126.45,
+          "low": 124.18,
+          "close": 124.69,
+          "volume": 44510000,
+          "change_pct": -1.12
+        },
+        {
+          "date": "1981-12-03",
+          "open": 124.69,
+          "high": 125.84,
+          "low": 123.63,
+          "close": 125.12,
+          "volume": 43770000,
+          "change_pct": 0.34
+        },
+        {
+          "date": "1981-12-04",
+          "open": 125.12,
+          "high": 127.32,
+          "low": 125.12,
+          "close": 126.26,
+          "volume": 55040000,
+          "change_pct": 0.91
         }
       ],
       "metadata": {
@@ -4005,30 +4077,30 @@
         "party": "Republican",
         "term": "1981-1989",
         "number": 40,
-        "comparison_period_days": 315
+        "comparison_period_days": 321
       }
     },
     "George H.W. Bush": {
       "president": "George H.W. Bush",
       "period": {
         "start_date": "1989-01-20",
-        "end_date": "1989-12-01",
-        "duration_days": 315,
-        "trading_days": 219
+        "end_date": "1989-12-07",
+        "duration_days": 321,
+        "trading_days": 223
       },
       "performance": {
         "start_price": 286.63,
-        "end_price": 345.99,
-        "total_return_pct": 20.71,
-        "annualized_return_pct": 24.39,
-        "volatility_pct": 13.45,
+        "end_price": 348.55,
+        "total_return_pct": 21.6,
+        "annualized_return_pct": 24.93,
+        "volatility_pct": 13.41,
         "max_drawdown_pct": 7.56,
         "best_day_pct": 2.76,
         "worst_day_pct": -6.12,
-        "avg_daily_return_pct": 0.088,
-        "trading_days": 219,
-        "days_elapsed": 315,
-        "years_elapsed": 0.86
+        "avg_daily_return_pct": 0.089,
+        "trading_days": 223,
+        "days_elapsed": 321,
+        "years_elapsed": 0.88
       },
       "daily_data": [
         {
@@ -6001,6 +6073,42 @@
           "close": 345.99,
           "volume": 153200000,
           "change_pct": 0.7
+        },
+        {
+          "date": "1989-12-01",
+          "open": 346.01,
+          "high": 351.88,
+          "low": 345.99,
+          "close": 350.63,
+          "volume": 199200000,
+          "change_pct": 1.34
+        },
+        {
+          "date": "1989-12-04",
+          "open": 350.63,
+          "high": 351.51,
+          "low": 350.32,
+          "close": 351.41,
+          "volume": 150360000,
+          "change_pct": 0.22
+        },
+        {
+          "date": "1989-12-05",
+          "open": 351.41,
+          "high": 352.24,
+          "low": 349.58,
+          "close": 349.58,
+          "volume": 154640000,
+          "change_pct": -0.52
+        },
+        {
+          "date": "1989-12-06",
+          "open": 349.58,
+          "high": 349.94,
+          "low": 347.91,
+          "close": 348.55,
+          "volume": 145850000,
+          "change_pct": -0.29
         }
       ],
       "metadata": {
@@ -6008,30 +6116,30 @@
         "party": "Republican",
         "term": "1989-1993",
         "number": 41,
-        "comparison_period_days": 315
+        "comparison_period_days": 321
       }
     },
     "Bill Clinton": {
       "president": "Bill Clinton",
       "period": {
         "start_date": "1993-01-20",
-        "end_date": "1993-12-01",
-        "duration_days": 315,
-        "trading_days": 219
+        "end_date": "1993-12-07",
+        "duration_days": 321,
+        "trading_days": 223
       },
       "performance": {
         "start_price": 433.37,
-        "end_price": 461.79,
-        "total_return_pct": 6.56,
-        "annualized_return_pct": 7.64,
-        "volatility_pct": 8.91,
+        "end_price": 466.43,
+        "total_return_pct": 7.63,
+        "annualized_return_pct": 8.72,
+        "volatility_pct": 8.85,
         "max_drawdown_pct": 4.99,
         "best_day_pct": 1.93,
         "worst_day_pct": -2.39,
-        "avg_daily_return_pct": 0.028,
-        "trading_days": 219,
-        "days_elapsed": 315,
-        "years_elapsed": 0.86
+        "avg_daily_return_pct": 0.032,
+        "trading_days": 223,
+        "days_elapsed": 321,
+        "years_elapsed": 0.88
       },
       "daily_data": [
         {
@@ -8004,6 +8112,42 @@
           "close": 461.79,
           "volume": 286660000,
           "change_pct": -0.02
+        },
+        {
+          "date": "1993-12-01",
+          "open": 461.93,
+          "high": 464.47,
+          "low": 461.63,
+          "close": 461.89,
+          "volume": 293870000,
+          "change_pct": -0.01
+        },
+        {
+          "date": "1993-12-02",
+          "open": 461.89,
+          "high": 463.22,
+          "low": 461.45,
+          "close": 463.11,
+          "volume": 256370000,
+          "change_pct": 0.26
+        },
+        {
+          "date": "1993-12-03",
+          "open": 463.13,
+          "high": 464.89,
+          "low": 462.67,
+          "close": 464.89,
+          "volume": 268360000,
+          "change_pct": 0.38
+        },
+        {
+          "date": "1993-12-06",
+          "open": 464.89,
+          "high": 466.89,
+          "low": 464.4,
+          "close": 466.43,
+          "volume": 292370000,
+          "change_pct": 0.33
         }
       ],
       "metadata": {
@@ -8011,30 +8155,30 @@
         "party": "Democrat",
         "term": "1993-2001",
         "number": 42,
-        "comparison_period_days": 315
+        "comparison_period_days": 321
       }
     },
     "George W. Bush": {
       "president": "George W. Bush",
       "period": {
         "start_date": "2001-01-20",
-        "end_date": "2001-12-01",
-        "duration_days": 315,
-        "trading_days": 215
+        "end_date": "2001-12-07",
+        "duration_days": 321,
+        "trading_days": 219
       },
       "performance": {
         "start_price": 1342.9,
-        "end_price": 1139.45,
-        "total_return_pct": -15.15,
-        "annualized_return_pct": -17.34,
-        "volatility_pct": 21.41,
+        "end_price": 1167.1,
+        "total_return_pct": -13.09,
+        "annualized_return_pct": -14.76,
+        "volatility_pct": 21.44,
         "max_drawdown_pct": 29.7,
         "best_day_pct": 4.37,
         "worst_day_pct": -4.92,
-        "avg_daily_return_pct": -0.068,
-        "trading_days": 215,
-        "days_elapsed": 315,
-        "years_elapsed": 0.86
+        "avg_daily_return_pct": -0.056,
+        "trading_days": 219,
+        "days_elapsed": 321,
+        "years_elapsed": 0.88
       },
       "daily_data": [
         {
@@ -9971,6 +10115,42 @@
           "close": 1139.45,
           "volume": 1343600000,
           "change_pct": -0.07
+        },
+        {
+          "date": "2001-12-03",
+          "open": 1139.45,
+          "high": 1139.45,
+          "low": 1125.78,
+          "close": 1129.9,
+          "volume": 1202900000,
+          "change_pct": -0.84
+        },
+        {
+          "date": "2001-12-04",
+          "open": 1129.9,
+          "high": 1144.8,
+          "low": 1128.86,
+          "close": 1144.8,
+          "volume": 1318500000,
+          "change_pct": 1.32
+        },
+        {
+          "date": "2001-12-05",
+          "open": 1143.77,
+          "high": 1173.62,
+          "low": 1143.77,
+          "close": 1170.35,
+          "volume": 1765300000,
+          "change_pct": 2.32
+        },
+        {
+          "date": "2001-12-06",
+          "open": 1170.35,
+          "high": 1173.35,
+          "low": 1164.43,
+          "close": 1167.1,
+          "volume": 1487900000,
+          "change_pct": -0.28
         }
       ],
       "metadata": {
@@ -9978,30 +10158,30 @@
         "party": "Republican",
         "term": "2001-2009",
         "number": 43,
-        "comparison_period_days": 315
+        "comparison_period_days": 321
       }
     },
     "Barack Obama": {
       "president": "Barack Obama",
       "period": {
         "start_date": "2009-01-20",
-        "end_date": "2009-12-01",
-        "duration_days": 315,
-        "trading_days": 219
+        "end_date": "2009-12-07",
+        "duration_days": 321,
+        "trading_days": 223
       },
       "performance": {
         "start_price": 805.22,
-        "end_price": 1095.63,
-        "total_return_pct": 36.07,
-        "annualized_return_pct": 42.92,
-        "volatility_pct": 26.2,
+        "end_price": 1105.98,
+        "total_return_pct": 37.35,
+        "annualized_return_pct": 43.49,
+        "volatility_pct": 26.01,
         "max_drawdown_pct": 22.6,
         "best_day_pct": 6.55,
         "worst_day_pct": -5.23,
         "avg_daily_return_pct": 0.155,
-        "trading_days": 219,
-        "days_elapsed": 315,
-        "years_elapsed": 0.86
+        "trading_days": 223,
+        "days_elapsed": 321,
+        "years_elapsed": 0.88
       },
       "daily_data": [
         {
@@ -11974,6 +12154,42 @@
           "close": 1095.63,
           "volume": 3895520000,
           "change_pct": 0.42
+        },
+        {
+          "date": "2009-12-01",
+          "open": 1098.89,
+          "high": 1112.28,
+          "low": 1098.89,
+          "close": 1108.86,
+          "volume": 4249310000,
+          "change_pct": 0.91
+        },
+        {
+          "date": "2009-12-02",
+          "open": 1109.03,
+          "high": 1115.58,
+          "low": 1105.29,
+          "close": 1109.24,
+          "volume": 3941340000,
+          "change_pct": 0.02
+        },
+        {
+          "date": "2009-12-03",
+          "open": 1110.59,
+          "high": 1117.28,
+          "low": 1098.74,
+          "close": 1099.92,
+          "volume": 4810030000,
+          "change_pct": -0.96
+        },
+        {
+          "date": "2009-12-04",
+          "open": 1100.43,
+          "high": 1119.13,
+          "low": 1096.52,
+          "close": 1105.98,
+          "volume": 5781140000,
+          "change_pct": 0.5
         }
       ],
       "metadata": {
@@ -11981,30 +12197,30 @@
         "party": "Democrat",
         "term": "2009-2017",
         "number": 44,
-        "comparison_period_days": 315
+        "comparison_period_days": 321
       }
     },
     "Donald Trump": {
       "president": "Donald Trump",
       "period": {
         "start_date": "2017-01-20",
-        "end_date": "2017-12-01",
-        "duration_days": 315,
-        "trading_days": 219
+        "end_date": "2017-12-07",
+        "duration_days": 321,
+        "trading_days": 223
       },
       "performance": {
         "start_price": 2271.31,
-        "end_price": 2647.58,
-        "total_return_pct": 16.57,
-        "annualized_return_pct": 19.45,
-        "volatility_pct": 5.3,
+        "end_price": 2629.27,
+        "total_return_pct": 15.76,
+        "annualized_return_pct": 18.12,
+        "volatility_pct": 5.33,
         "max_drawdown_pct": 2.8,
         "best_day_pct": 0.81,
         "worst_day_pct": -1.48,
-        "avg_daily_return_pct": 0.041,
-        "trading_days": 219,
-        "days_elapsed": 315,
-        "years_elapsed": 0.86
+        "avg_daily_return_pct": 0.035,
+        "trading_days": 223,
+        "days_elapsed": 321,
+        "years_elapsed": 0.88
       },
       "daily_data": [
         {
@@ -13977,6 +14193,42 @@
           "close": 2647.58,
           "volume": 4965700000,
           "change_pct": 0.52
+        },
+        {
+          "date": "2017-12-01",
+          "open": 2645.1,
+          "high": 2650.62,
+          "low": 2605.52,
+          "close": 2642.22,
+          "volume": 3950930000,
+          "change_pct": -0.11
+        },
+        {
+          "date": "2017-12-04",
+          "open": 2657.19,
+          "high": 2665.19,
+          "low": 2639.03,
+          "close": 2639.44,
+          "volume": 4025840000,
+          "change_pct": -0.67
+        },
+        {
+          "date": "2017-12-05",
+          "open": 2639.78,
+          "high": 2648.72,
+          "low": 2627.73,
+          "close": 2629.57,
+          "volume": 3547570000,
+          "change_pct": -0.39
+        },
+        {
+          "date": "2017-12-06",
+          "open": 2626.24,
+          "high": 2634.41,
+          "low": 2624.75,
+          "close": 2629.27,
+          "volume": 3253080000,
+          "change_pct": 0.12
         }
       ],
       "metadata": {
@@ -13984,30 +14236,30 @@
         "party": "Republican",
         "term": "2017-2021",
         "number": 45,
-        "comparison_period_days": 315
+        "comparison_period_days": 321
       }
     },
     "Joe Biden": {
       "president": "Joe Biden",
       "period": {
         "start_date": "2021-01-20",
-        "end_date": "2021-12-01",
-        "duration_days": 315,
-        "trading_days": 219
+        "end_date": "2021-12-07",
+        "duration_days": 321,
+        "trading_days": 223
       },
       "performance": {
         "start_price": 3851.85,
-        "end_price": 4567.0,
-        "total_return_pct": 18.57,
-        "annualized_return_pct": 21.83,
-        "volatility_pct": 10.38,
+        "end_price": 4591.67,
+        "total_return_pct": 19.21,
+        "annualized_return_pct": 22.13,
+        "volatility_pct": 10.74,
         "max_drawdown_pct": 5.21,
-        "best_day_pct": 1.54,
+        "best_day_pct": 1.61,
         "worst_day_pct": -2.24,
-        "avg_daily_return_pct": 0.047,
-        "trading_days": 219,
-        "days_elapsed": 315,
-        "years_elapsed": 0.86
+        "avg_daily_return_pct": 0.044,
+        "trading_days": 223,
+        "days_elapsed": 321,
+        "years_elapsed": 0.88
       },
       "daily_data": [
         {
@@ -15980,6 +16232,42 @@
           "close": 4567.0,
           "volume": 6625990000,
           "change_pct": -1.58
+        },
+        {
+          "date": "2021-12-01",
+          "open": 4602.82,
+          "high": 4652.94,
+          "low": 4510.27,
+          "close": 4513.04,
+          "volume": 5366730000,
+          "change_pct": -1.95
+        },
+        {
+          "date": "2021-12-02",
+          "open": 4504.73,
+          "high": 4595.46,
+          "low": 4504.73,
+          "close": 4577.1,
+          "volume": 5077180000,
+          "change_pct": 1.61
+        },
+        {
+          "date": "2021-12-03",
+          "open": 4589.49,
+          "high": 4608.03,
+          "low": 4495.12,
+          "close": 4538.43,
+          "volume": 5240070000,
+          "change_pct": -1.11
+        },
+        {
+          "date": "2021-12-06",
+          "open": 4548.37,
+          "high": 4612.6,
+          "low": 4540.51,
+          "close": 4591.67,
+          "volume": 4770800000,
+          "change_pct": 0.95
         }
       ],
       "metadata": {
@@ -15987,30 +16275,30 @@
         "party": "Democrat",
         "term": "2021-2025",
         "number": 46,
-        "comparison_period_days": 315
+        "comparison_period_days": 321
       }
     },
     "Donald Trump (2nd Term)": {
       "president": "Donald Trump (2nd Term)",
       "period": {
         "start_date": "2025-01-20",
-        "end_date": "2025-12-01",
-        "duration_days": 315,
-        "trading_days": 217
+        "end_date": "2025-12-07",
+        "duration_days": 321,
+        "trading_days": 222
       },
       "performance": {
         "start_price": 6049.24,
-        "end_price": 6849.09,
-        "total_return_pct": 13.22,
-        "annualized_return_pct": 15.49,
-        "volatility_pct": 17.26,
+        "end_price": 6870.4,
+        "total_return_pct": 13.57,
+        "annualized_return_pct": 15.59,
+        "volatility_pct": 17.08,
         "max_drawdown_pct": 18.9,
         "best_day_pct": 9.9,
         "worst_day_pct": -4.12,
-        "avg_daily_return_pct": 0.046,
-        "trading_days": 217,
-        "days_elapsed": 315,
-        "years_elapsed": 0.86
+        "avg_daily_return_pct": 0.047,
+        "trading_days": 222,
+        "days_elapsed": 321,
+        "years_elapsed": 0.88
       },
       "daily_data": [
         {
@@ -17965,6 +18253,51 @@
           "close": 6849.09,
           "volume": 2558540000,
           "change_pct": 0.39
+        },
+        {
+          "date": "2025-12-01",
+          "open": 6812.3,
+          "high": 6843.65,
+          "low": 6799.94,
+          "close": 6812.63,
+          "volume": 4549370000,
+          "change_pct": 0.0
+        },
+        {
+          "date": "2025-12-02",
+          "open": 6830.96,
+          "high": 6851.55,
+          "low": 6806.71,
+          "close": 6829.37,
+          "volume": 4582290000,
+          "change_pct": -0.02
+        },
+        {
+          "date": "2025-12-03",
+          "open": 6815.29,
+          "high": 6862.42,
+          "low": 6810.43,
+          "close": 6849.72,
+          "volume": 4736780000,
+          "change_pct": 0.51
+        },
+        {
+          "date": "2025-12-04",
+          "open": 6866.47,
+          "high": 6866.47,
+          "low": 6827.12,
+          "close": 6857.12,
+          "volume": 4872440000,
+          "change_pct": -0.14
+        },
+        {
+          "date": "2025-12-05",
+          "open": 6866.32,
+          "high": 6895.78,
+          "low": 6858.29,
+          "close": 6870.4,
+          "volume": 4944560000,
+          "change_pct": 0.06
         }
       ],
       "metadata": {
@@ -17972,7 +18305,7 @@
         "party": "Republican",
         "term": "2025-2029",
         "number": 47,
-        "comparison_period_days": 315
+        "comparison_period_days": 321
       }
     }
   }

@@ -57,8 +57,13 @@ class CBPApprehensionsScraper:
             logger.error(f"Error fetching webpage: {e}")
             raise
     
-    def parse_apprehensions_table(self, html_content):
-        """Parse the border apprehensions table from the HTML content"""
+    def parse_apprehensions_table(self, html_content, url=None):
+        """Parse the border apprehensions table from the HTML content
+        
+        Args:
+            html_content: HTML content to parse
+            url: URL being scraped (to determine if we should only get first row)
+        """
         soup = BeautifulSoup(html_content, 'html.parser')
         
         # Look for the table containing apprehensions data
@@ -66,6 +71,10 @@ class CBPApprehensionsScraper:
         tables = soup.find_all('table')
         
         apprehensions_data = {}
+        
+        # For FY2025 URL, only extract the first row of data for each category
+        # to avoid blank rows that overlap with old URL data
+        is_fy2025_url = url and 'fy2025' in url.lower()
         
         for table in tables:
             # Check if this is the apprehensions table by looking for key headers
@@ -124,6 +133,8 @@ class CBPApprehensionsScraper:
                 # Parse data rows (skip header rows)
                 # Track current main category for subcategory association
                 current_main_category = None
+                # Track which categories we've already found data for (for FY2025 URL)
+                found_categories = set()
                 
                 for idx, row in enumerate(rows):
                     # Skip the header row itself
@@ -145,6 +156,21 @@ class CBPApprehensionsScraper:
                     is_main_category = 'Apprehensions' in category and category not in ['At Large', 'At Entry']
                     is_subcategory = category in ['At Large', 'At Entry']
                     
+                    # For FY2025 URL, only extract the first row of data for each category
+                    if is_fy2025_url:
+                        if is_main_category:
+                            # If we've already found data for this category, skip it
+                            if category in found_categories:
+                                logger.debug(f"Skipping duplicate row for {category} (FY2025 URL - only first row needed)")
+                                continue
+                        elif is_subcategory:
+                            # For subcategories, check if we've already found this subcategory for the current main category
+                            if current_main_category:
+                                full_category_name = f"{current_main_category} - {category}"
+                                if full_category_name in found_categories:
+                                    logger.debug(f"Skipping duplicate subcategory row for {full_category_name} (FY2025 URL)")
+                                    continue
+                    
                     # Extract data for each month
                     monthly_data = {}
                     for i, month in enumerate(months):
@@ -164,14 +190,20 @@ class CBPApprehensionsScraper:
                     if monthly_data and any(v is not None for v in monthly_data.values()):
                         if is_main_category:
                             # This is a main category - store it and update current_main_category
-                            apprehensions_data[category] = monthly_data
-                            current_main_category = category
-                            logger.info(f"Parsed data for main category: {category}")
+                            # Only store if we haven't seen this category before (for FY2025 URL)
+                            if not is_fy2025_url or category not in found_categories:
+                                apprehensions_data[category] = monthly_data
+                                found_categories.add(category)
+                                current_main_category = category
+                                logger.info(f"Parsed data for main category: {category}")
                         elif is_subcategory and current_main_category:
                             # This is a subcategory (At Large or At Entry) - store with parent context
                             full_category_name = f"{current_main_category} - {category}"
-                            apprehensions_data[full_category_name] = monthly_data
-                            logger.info(f"Parsed data for subcategory: {full_category_name}")
+                            # Only store if we haven't seen this subcategory before (for FY2025 URL)
+                            if not is_fy2025_url or full_category_name not in found_categories:
+                                apprehensions_data[full_category_name] = monthly_data
+                                found_categories.add(full_category_name)
+                                logger.info(f"Parsed data for subcategory: {full_category_name}")
                 
                 break
         
@@ -397,7 +429,7 @@ class CBPApprehensionsScraper:
             # Fetch data from new URL (FY2025 page)
             logger.info("Fetching data from new URL (FY2025)...")
             new_html_content = self.fetch_page(self.new_url)
-            new_raw_data = self.parse_apprehensions_table(new_html_content)
+            new_raw_data = self.parse_apprehensions_table(new_html_content, url=self.new_url)
             
             if not new_raw_data:
                 logger.warning("No apprehensions data found on new webpage")
@@ -410,7 +442,7 @@ class CBPApprehensionsScraper:
             old_raw_data = {}
             try:
                 old_html_content = self.fetch_page(self.old_url)
-                old_raw_data = self.parse_apprehensions_table(old_html_content)
+                old_raw_data = self.parse_apprehensions_table(old_html_content, url=self.old_url)
                 
                 if old_raw_data:
                     logger.info(f"Successfully parsed {len(old_raw_data)} categories from old URL")
