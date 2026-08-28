@@ -35,11 +35,18 @@ ChartJS.register(
 );
 
 // Export interface for reuse
+// The economic dashboard JSON is deeply nested and varies by metric/series, and
+// the page accesses it very dynamically (stock series, chart contexts, per-metric
+// shapes). These blobs are intentionally `any` at the leaf level; flipping
+// ignoreBuildErrors off still type-checks the rest of the app.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyData = Record<string, any>;
+
 export interface EconomicData {
-  integrated: Record<string, unknown>;
-  tariff: Record<string, unknown>;
-  stock: Record<string, unknown>;
-  trumpCurrent: Record<string, unknown> | null;
+  integrated: AnyData;
+  tariff: AnyData;
+  stock: AnyData;
+  trumpCurrent: AnyData | null;
 }
 
 interface EconomicPolicyPageClientProps {
@@ -109,7 +116,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
     const endDate = new Date(startDate);
     endDate.setDate(startDate.getDate() + maxDays - 1);
     
-    const filteredData = presidentData.daily_data.filter((entry: Record<string, unknown>) => {
+    const filteredData = presidentData.daily_data.filter((entry: AnyData) => {
       const entryDate = new Date(entry.date);
       return entryDate >= startDate && entryDate <= endDate;
     });
@@ -149,13 +156,13 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
     
     // Calculate percentage change from starting value (starting at 0%)
     const trumpStartValue = trumpCurrentData[0]?.close || 1;
-    const trumpNormalizedData = trumpCurrentData.map((d: Record<string, unknown>) => (((d.close as number) / trumpStartValue) - 1) * 100);
+    const trumpNormalizedData = trumpCurrentData.map((d: AnyData) => (((d.close as number) / trumpStartValue) - 1) * 100);
     
     // Get comparison data if different president selected
     const comparisonData = selectedPresident !== 'trump_current' ? 
                           getPresidentData(selectedPresident, maxDays) : null;
     
-    const datasets: Array<Record<string, unknown>> = [{
+    const datasets: Array<AnyData> = [{
       label: 'Trump (Current)',
       data: trumpNormalizedData,
       rawData: trumpCurrentData,
@@ -171,7 +178,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
     // Add comparison data if available
     if (comparisonData && comparisonData.length > 0) {
       const comparisonStartValue = comparisonData[0]?.close || 1;
-      const comparisonNormalizedData = comparisonData.map((d: Record<string, unknown>) => (((d.close as number) / comparisonStartValue) - 1) * 100);
+      const comparisonNormalizedData = comparisonData.map((d: AnyData) => (((d.close as number) / comparisonStartValue) - 1) * 100);
       
       datasets.push({
         label: `Comparison (${selectedPresident})`,
@@ -189,7 +196,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
     }
     
     const result = {
-      labels: trumpCurrentData.map((d: Record<string, unknown>) => formatDate(d.date)),
+      labels: trumpCurrentData.map((d: AnyData) => formatDate(d.date)),
       datasets: datasets
     };
     
@@ -315,7 +322,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
             cornerRadius: 6,
             displayColors: true,
             callbacks: {
-              label: function(context: Record<string, unknown>) {
+              label: function(context: AnyData) {
                 const value = context.parsed.y;
                 const datasetIndex = context.datasetIndex;
                 const dataIndex = context.dataIndex;
@@ -363,7 +370,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
     
     return (
       <div style={{ width: '100%', height: '400px' }}>
-        <Line data={chartData} options={chartOptions} />
+        <Line data={chartData as React.ComponentProps<typeof Line>['data']} options={chartOptions} />
       </div>
     );
   };
@@ -407,7 +414,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
     const countryTariffs = Array.isArray(data.tariff.country_tariffs) ? data.tariff.country_tariffs : [];
     
     // Sort updates by date (most recent first)
-    const sortedUpdates = [...updates].sort((a: Record<string, unknown>, b: Record<string, unknown>) => {
+    const sortedUpdates = [...updates].sort((a: AnyData, b: AnyData) => {
       const dateA = new Date(a.announcement_date || 0);
       const dateB = new Date(b.announcement_date || 0);
       return dateB.getTime() - dateA.getTime();
@@ -474,7 +481,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
             borderRadius: '1px' 
           }} />
           
-          {displayedUpdates.map((update: Record<string, unknown>, index: number) => (
+          {displayedUpdates.map((update: AnyData, index: number) => (
             <div key={index} className="tariff-dropdown" style={{ 
               position: 'relative', 
               background: '#fff', 
@@ -655,7 +662,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
               </tr>
             </thead>
             <tbody>
-              {countryTariffs.map((country: Record<string, unknown>, index: number) => (
+              {countryTariffs.map((country: AnyData, index: number) => (
                 <tr key={index}>
                   <td style={{ 
                     padding: '12px 15px', 
@@ -698,11 +705,11 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
     const taxData = data.integrated.data_sections.tax_policy;
     
     // Collect all updates into a single array
-    const allUpdates: Array<Record<string, unknown>> = [];
+    const allUpdates: Array<AnyData> = [];
     
     // Add recent tax changes
     const recentChanges = taxData.recent_tax_changes || [];
-    recentChanges.forEach((change: Record<string, unknown>) => {
+    recentChanges.forEach((change: AnyData) => {
       if (change.title || change.description || change.date) {
         allUpdates.push({
           type: 'Recent Change',
@@ -716,7 +723,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
 
     // Add current bill status
     const billStatus = taxData.current_bill_status || [];
-    billStatus.forEach((bill: Record<string, unknown>) => {
+    billStatus.forEach((bill: AnyData) => {
       if (bill.title || bill.description) {
         allUpdates.push({
           type: 'Bill Status',
@@ -730,7 +737,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
 
     // Add reconciliation bills
     const reconciliationBills = taxData.proposed_changes?.reconciliation_bills || [];
-    reconciliationBills.forEach((bill: Record<string, unknown>) => {
+    reconciliationBills.forEach((bill: AnyData) => {
       if (bill.title || bill.description) {
         allUpdates.push({
           type: 'Reconciliation Bill',
@@ -2135,7 +2142,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
                           color: '#374151',
                           font: {
                             size: 12,
-                            weight: '500'
+                            weight: 500
                           }
                         }
                       },
@@ -2157,8 +2164,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
                       y: {
                         beginAtZero: true,
                         grid: {
-                          color: 'rgba(0, 0, 0, 0.1)',
-                          drawBorder: false
+                          color: 'rgba(0, 0, 0, 0.1)'
                         },
                         ticks: {
                           color: '#6b7280',
@@ -2175,7 +2181,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
                           color: '#374151',
                           font: {
                             size: 12,
-                            weight: '500'
+                            weight: 500
                           }
                         }
                       },
@@ -3594,6 +3600,16 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
             </div>
           </section>
 
+          <section style={{ marginTop: '60px', paddingTop: '30px', borderTop: '1px solid #e5e5e5' }}>
+            <p style={{ fontSize: '0.9rem', color: '#475569' }}>
+              Related: <a href="/research/economic-outlook" style={{ color: '#0f766e', fontWeight: 600 }}>U.S. Economic Outlook</a>
+              {' · '}
+              <a href="/trump-admin/cost-of-living" style={{ color: '#0f766e', fontWeight: 600 }}>Cost of Living Tracker</a>
+              {' · '}
+              <a href="https://www.mercatusmemos.com" target="_blank" rel="noopener noreferrer" style={{ color: '#0f766e', fontWeight: 600 }}>Mercatus Memos</a>
+            </p>
+          </section>
+
         </div>
       </main>
 
@@ -3666,7 +3682,7 @@ export default function EconomicPolicyPageClient({ data }: EconomicPolicyPageCli
             color: '#888888',
             textAlign: 'center'
           }}>
-            <p>&copy; 2025 Inklined. All rights reserved. | Political analysis and data transparency.</p>
+            <p>&copy; {new Date().getFullYear()} Inklined. All rights reserved. | Political analysis and data transparency.</p>
           </div>
         </div>
       </footer>
